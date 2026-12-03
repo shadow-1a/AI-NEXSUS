@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
 <title>AI Nexus — Best App & Software Integrations</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -26,13 +27,22 @@
   .rows{display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2}
   .r{display:flex;justify-content:center}
   .r1{gap:12px}.r2{gap:15px}.r3{gap:18px}.r4{gap:22px}
-  .tile{background:#f8fafc !important;border-radius:14px;display:grid;place-items:center;box-shadow:0 12px 24px rgba(0,0,0,.75),inset 0 2px 3px #fff,inset 0 -3px 6px rgba(148,163,184,.45);transition:transform .2s;cursor:pointer}
-  .r1 .tile{width:44px;height:44px;border-radius:11px;opacity:.75}
-  .r2 .tile{width:52px;height:52px;border-radius:13px;opacity:.88}
-  .r3 .tile{width:60px;height:60px;border-radius:15px;opacity:.96}
+  .tile{
+    background-image:linear-gradient(180deg,#ffffff 0%,#e9eef5 100%) !important;
+    background-color:#ffffff !important;
+    border:1px solid rgba(255,255,255,.9) !important;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    box-shadow:0 12px 24px rgba(0,0,0,.75),inset 0 2px 3px #fff,inset 0 -3px 6px rgba(148,163,184,.45);
+    transition:transform .2s;
+    cursor:pointer;
+  }
+  .r1 .tile{width:44px;height:44px;border-radius:11px;opacity:.78}
+  .r2 .tile{width:52px;height:52px;border-radius:13px;opacity:.9}
+  .r3 .tile{width:60px;height:60px;border-radius:15px;opacity:.97}
   .r4 .tile{width:68px;height:68px;border-radius:16px;opacity:1}
   .tile:hover{transform:translateY(-6px) scale(1.07)}
-  .tile img{width:56%;height:56%;object-fit:contain}
 
   /* GLOSSY FLOOR REFLECTION */
   .refl{display:flex;justify-content:center;gap:22px;margin-top:6px;transform:scaleY(-1);opacity:.26;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 78%);mask-image:linear-gradient(to top,#000 0%,transparent 78%)}
@@ -52,7 +62,6 @@
   .glow{position:absolute;bottom:-30px;left:15%;right:15%;height:70px;filter:blur(28px);opacity:.38;pointer-events:none}
   .cid{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;margin-bottom:10px}
   .cico{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.08);display:grid;place-items:center}
-  .cico img{width:18px;height:18px;object-fit:contain}
   .cdesc{font-size:11.5px;line-height:1.5;color:#8b92a8;margin-bottom:20px}
   .cfoot{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
   .btn-gs{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#e2e8f0;font-size:11px;padding:6px 12px;border-radius:7px;cursor:pointer}
