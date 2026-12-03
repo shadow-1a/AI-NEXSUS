@@ -21,32 +21,38 @@
   .hero h1{font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-.025em;margin-bottom:12px}
   .hero p{color:#8b92a8;font-size:13.5px;max-width:500px;margin:0 auto 30px;line-height:1.55}
 
-  /* 3D TRAPEZOID FLOATING WHITE ICON SHOWCASE */
-  .stage{position:relative;max-width:920px;margin:0 auto;padding-bottom:18px}
-  .stage::before{content:"";position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);width:82%;height:180px;background:radial-gradient(ellipse,rgba(99,102,241,.28),rgba(56,189,248,.12) 50%,transparent 75%);pointer-events:none}
-  .rows{display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2}
+  /* FLOATING WHITE ICON SHOWCASE WITH WHITE RIM LIGHTING */
+  @keyframes floatBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+  .stage{position:relative;max-width:940px;margin:0 auto;padding:12px 0 22px}
+  .stage::before{content:"";position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);width:86%;height:210px;background:radial-gradient(ellipse,rgba(255,255,255,.22) 0%,rgba(125,211,252,.22) 32%,rgba(99,102,241,.14) 58%,transparent 78%);filter:blur(10px);pointer-events:none}
+  .rows{display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;z-index:2}
   .r{display:flex;justify-content:center}
-  .r1{gap:12px}.r2{gap:15px}.r3{gap:18px}.r4{gap:22px}
+  .r1{gap:13px}.r2{gap:16px}.r3{gap:19px}.r4{gap:23px}
   .tile{
-    background-image:linear-gradient(180deg,#ffffff 0%,#e9eef5 100%) !important;
+    background-image:linear-gradient(180deg,#ffffff 0%,#f1f5f9 100%) !important;
     background-color:#ffffff !important;
-    border:1px solid rgba(255,255,255,.9) !important;
-    border-radius:14px;
+    border:1.5px solid rgba(255,255,255,.95) !important;
+    border-radius:15px;
     display:grid;
     place-items:center;
-    box-shadow:0 12px 24px rgba(0,0,0,.75),inset 0 2px 3px #fff,inset 0 -3px 6px rgba(148,163,184,.45);
-    transition:transform .2s;
+    box-shadow:0 0 18px rgba(255,255,255,.32),0 0 36px rgba(186,230,253,.20),0 18px 30px rgba(0,0,0,.82),inset 0 2px 4px #ffffff,inset 0 -3px 6px rgba(148,163,184,.35);
+    animation:floatBob 4.2s ease-in-out infinite;
+    transition:transform .25s ease,box-shadow .25s ease;
     cursor:pointer;
   }
-  .r1 .tile{width:44px;height:44px;border-radius:11px;opacity:.78}
-  .r2 .tile{width:52px;height:52px;border-radius:13px;opacity:.9}
-  .r3 .tile{width:60px;height:60px;border-radius:15px;opacity:.97}
+  .tile:nth-child(2n){animation-delay:.6s;animation-duration:4.6s}
+  .tile:nth-child(3n){animation-delay:1.2s;animation-duration:3.9s}
+  .tile:nth-child(4n){animation-delay:1.8s;animation-duration:4.9s}
+  .r1 .tile{width:44px;height:44px;border-radius:11px;opacity:.82}
+  .r2 .tile{width:52px;height:52px;border-radius:13px;opacity:.92}
+  .r3 .tile{width:60px;height:60px;border-radius:15px;opacity:.98}
   .r4 .tile{width:68px;height:68px;border-radius:16px;opacity:1}
-  .tile:hover{transform:translateY(-6px) scale(1.07)}
-
-  /* GLOSSY FLOOR REFLECTION */
-  .refl{display:flex;justify-content:center;gap:22px;margin-top:6px;transform:scaleY(-1);opacity:.26;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 78%);mask-image:linear-gradient(to top,#000 0%,transparent 78%)}
-  .refl .tile{width:68px;height:68px;border-radius:16px;box-shadow:none}
+  .tile:hover{animation-play-state:paused;transform:translateY(-11px) scale(1.1) !important;box-shadow:0 0 28px rgba(255,255,255,.78),0 0 55px rgba(125,211,252,.48),0 24px 36px rgba(0,0,0,.85),inset 0 2px 4px #ffffff}
+  .refl{display:flex;justify-content:center;gap:23px;margin-top:6px;transform:scaleY(-1);opacity:.26;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 78%);mask-image:linear-gradient(to top,#000 0%,transparent 78%)}
+  .refl .tile{width:68px;height:68px;border-radius:16px;box-shadow:none;animation:none}
 
   /* DIRECTORY & GLASS CARDS */
   .sec{max-width:1100px;margin:26px auto 50px;padding:0 24px}
@@ -128,7 +134,7 @@
         <div class="tile" data-app="Notion"></div>
       </div>
     </div>
-    <div class="refl">
+       <div class="refl">
       <div class="tile" data-app="ChatGPT"></div>
       <div class="tile" data-app="Claude"></div>
       <div class="tile" data-app="GitHub"></div>
@@ -206,3 +212,4 @@ filterPills.addEventListener("click", (e) => {
 </script>
 </body>
 </html>
+
