@@ -1,73 +1,38 @@
-The previous code suffered from three specific structural issues that broke the layout:
-1. CSS rotateX clipping and dark tiles: Tilting a flat CSS grid with rotateX caused the rows to squash and pushed the bottom section far off-screen, while dark tiles vanished into the dark background instead of popping like crisp white frosted-glass app icons.
-2. Placeholder shapes instead of real logos: Using basic circles and triangles didn't give you the recognizable brand logos (ChatGPT, Claude, Gemini, Perplexity, GitHub, Notion, Google Drive, Slack, Jira, Figma, Linear, VS Code) shown in your target layout.
-3. Oversized vertical gaps: Too much padding separated the navbar, hero, and integration directory, breaking the compact SaaS density of your reference screenshot.
-Below is the complete, self-contained index.html rebuilt specifically around every single requirement in your specification:
-• Compact Header: Includes AI Nexus logo, Home, Ecosystem, Integrations, Features, About, Login, and Get Started.
-• True Layered Floating Logo Showcase: 4 staggered rows of crisp white/frosted-glass rounded tiles scaling smoothly in size from back to front (simulating true 3D depth without CSS clipping bugs), featuring recognizable vector SVGs for ChatGPT, Claude, Gemini, Perplexity, GitHub, Notion, Google Drive, Slack, Linear, Figma, Jira, and VS Code, complete with a mirrored floor reflection underneath.
-• Compact "CONNECT ANYTHING TO EVERYTHING" Directory: Live search bar + filter tabs (All, AI Assistants, Development, Productivity, Storage, Applications) + glassmorphism cards showing Integration Status (Available / Ready to Connect), authentic logos, colored ambient corner glows, and Explore / Connect buttons (without falsely claiming services are already connected).
-• Core AI Nexus Features Grid: All 8 core capabilities (Multiple independent AI workspaces, Separate project workspaces, Intelligent prompt routing, Centralized project files, Controlled AI access permissions, AI collaboration, Approval-based editing, Expandable application integrations) in a sleek, compact 4×2 glassmorphic grid.
-Save this entire code block as index.html in your GitHub repository:
-html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Nexus — Best App &amp; Software Integrations</title>
+  <title>AI Nexus — Best App & Software Integrations</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-midnight: #050814;
-      --bg-surface: #0a0f22;
-      --bg-card: rgba(13, 19, 40, 0.78);
-      --border-glass: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(56, 189, 248, 0.45);
-      --accent-blue: #3b82f6;
-      --accent-cyan: #22d3ee;
-      --accent-violet: #8b5cf6;
-      --text-white: #f8fafc;
-      --text-muted: #94a3b8;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-midnight);
-      color: var(--text-white);
-      line-height: 1.5;
+      background-color: #05070e;
+      color: #ffffff;
       overflow-x: hidden;
+      min-height: 100vh;
       background-image:
-        radial-gradient(ellipse 70% 42% at 50% 0%, rgba(37, 99, 235, 0.22) 0%, rgba(5, 8, 20, 0) 70%),
-        radial-gradient(ellipse 45% 30% at 82% 28%, rgba(139, 92, 246, 0.14) 0%, rgba(5, 8, 20, 0) 70%);
+        radial-gradient(ellipse 70% 45% at 50% 0%, rgba(37, 99, 235, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 35% at 50% 34%, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
     }
 
-    /* ================= COMPACT HEADER ================= */
+    /* COMPACT HEADER */
     .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(5, 8, 20, 0.82);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .nav-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 13px 24px;
+      padding: 16px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .brand {
+    .logo {
       display: flex;
       align-items: center;
       gap: 9px;
@@ -78,7 +43,7 @@ html
       text-decoration: none;
     }
 
-    .brand-icon {
+    .logo-badge {
       width: 26px;
       height: 26px;
       border-radius: 7px;
@@ -88,247 +53,159 @@ html
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
     }
 
-    .brand-icon svg { width: 15px; height: 15px; stroke: #ffffff; }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      transition: color 0.18s ease;
-    }
-
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: #94a3b8; text-decoration: none; font-size: 12.5px; font-weight: 500; transition: color 0.2s; }
     .nav-links a:hover { color: #ffffff; }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-login { color: #cbd5e1; text-decoration: none; font-size: 12.5px; font-weight: 500; }
+    .nav-login:hover { color: #ffffff; }
 
-    .btn-login {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 10px;
-      transition: color 0.18s;
-    }
-
-    .btn-login:hover { color: #ffffff; }
-
-    .btn-primary-pill {
+    .btn-get-started {
       background: #ffffff;
-      color: #050814;
+      color: #05070e;
       font-size: 12px;
       font-weight: 600;
       padding: 8px 16px;
       border-radius: 999px;
       text-decoration: none;
-      box-shadow: 0 2px 12px rgba(255, 255, 255, 0.18);
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s, box-shadow 0.2s;
     }
+    .btn-get-started:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(255,255,255,0.25); }
 
-    .btn-primary-pill:hover {
-      background: #e2e8f0;
-      transform: translateY(-1px);
-    }
-
-    /* ================= HERO SECTION ================= */
+    /* HERO SECTION */
     .hero {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 42px 24px 18px;
+      padding: 36px 20px 10px;
       text-align: center;
       position: relative;
     }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-cyan);
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.22);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
     .hero h1 {
-      font-size: clamp(28px, 4.2vw, 44px);
-      font-weight: 700;
+      font-size: clamp(26px, 3.8vw, 42px);
+      font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
+      margin-bottom: 10px;
       color: #ffffff;
-      margin-bottom: 12px;
     }
 
     .hero p {
-      color: var(--text-muted);
-      font-size: 14.5px;
-      max-width: 580px;
-      margin: 0 auto 30px;
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 540px;
+      margin: 0 auto 28px;
     }
 
-    /* ================= LAYERED FLOATING LOGO SHOWCASE ================= */
+    /* FLOATING APPLICATION LOGO SHOWCASE (4 LAYERED DEPTH ROWS) */
     .showcase-wrapper {
       position: relative;
       max-width: 920px;
       margin: 0 auto;
-      padding: 10px 0 8px;
-    }
-
-    /* Atmospheric radial glow behind floating logos */
-    .showcase-glow {
-      position: absolute;
-      inset: 12% 10% 10% 10%;
-      background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.32) 0%, rgba(139, 92, 246, 0.14) 45%, rgba(5, 8, 20, 0) 75%);
-      filter: blur(22px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .logo-pyramid {
-      position: relative;
-      z-index: 2;
+      padding: 10px 0 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
+    }
+
+    .showcase-glow {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78%;
+      height: 170px;
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.28) 0%, rgba(99, 102, 241, 0.14) 45%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .logo-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 14px;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Progressive depth scaling from back row to front row */
-    .row-back { opacity: 0.72; transform: translateY(2px); }
-    .row-back .float-tile { width: 46px; height: 46px; border-radius: 12px; }
-
-    .row-mid-back { opacity: 0.86; }
-    .row-mid-back .float-tile { width: 54px; height: 54px; border-radius: 14px; }
-
-    .row-mid-front { opacity: 0.95; }
-    .row-mid-front .float-tile { width: 62px; height: 62px; border-radius: 16px; }
-
-    .row-front { opacity: 1; }
-    .row-front .float-tile { width: 70px; height: 70px; border-radius: 18px; }
+    /* Back-to-front progressive scaling for true 3D depth */
+    .row-1 { gap: 12px; opacity: 0.58; transform: scale(0.82); }
+    .row-2 { gap: 14px; opacity: 0.78; transform: scale(0.90); }
+    .row-3 { gap: 16px; opacity: 0.94; transform: scale(0.96); }
+    .row-4 { gap: 18px; opacity: 1.00; transform: scale(1.02); }
 
     .float-tile {
-      background: linear-gradient(180deg, #ffffff 0%, #e9eef8 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       box-shadow:
-        0 14px 28px rgba(0, 0, 0, 0.65),
-        0 0 0 1px rgba(255, 255, 255, 0.9) inset,
-        0 6px 16px rgba(59, 130, 246, 0.22);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        0 14px 28px rgba(0, 0, 0, 0.75),
+        0 2px 6px rgba(56, 189, 248, 0.25),
+        inset 0 1px 0 #ffffff;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
       cursor: pointer;
     }
 
+    .row-1 .float-tile { width: 46px; height: 46px; border-radius: 12px; }
+    .row-2 .float-tile { width: 52px; height: 52px; border-radius: 13px; }
+    .row-3 .float-tile { width: 58px; height: 58px; border-radius: 15px; }
+    .row-4 .float-tile { width: 64px; height: 64px; border-radius: 16px; }
+
     .float-tile:hover {
       transform: translateY(-7px) scale(1.07);
-      box-shadow:
-        0 20px 34px rgba(0, 0, 0, 0.75),
-        0 0 22px rgba(34, 211, 238, 0.55);
-      z-index: 10;
+      box-shadow: 0 20px 34px rgba(56, 189, 248, 0.42), inset 0 1px 0 #ffffff;
     }
 
-    .float-tile svg {
-      width: 54%;
-      height: 54%;
-    }
+    .float-tile svg { width: 56%; height: 56%; }
 
-    /* Subtle tooltip label on hover */
-    .float-tile::after {
-      content: attr(data-name);
-      position: absolute;
-      bottom: -24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(10, 15, 34, 0.95);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 10px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 5px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s ease;
-    }
-
-    .float-tile:hover::after { opacity: 1; }
-
-    /* Glossy mirrored floor reflection beneath front row */
+    /* Subtle Glossy Floor Reflection of Row 4 */
     .reflection-strip {
       display: flex;
       justify-content: center;
-      gap: 14px;
-      margin-top: 4px;
-      transform: scaleY(-1);
+      gap: 18px;
+      margin-top: -6px;
+      transform: scaleY(-1) scale(1.02);
       opacity: 0.22;
       pointer-events: none;
-      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 68%);
-      mask-image: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 68%);
-      filter: blur(0.6px);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 72%);
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 72%);
     }
 
-    .reflection-strip .float-tile {
-      width: 70px;
-      height: 44px;
-      border-radius: 18px;
-      box-shadow: none;
-    }
+    .reflection-strip .float-tile { width: 64px; height: 64px; border-radius: 16px; box-shadow: none; }
 
-    /* ================= SECTIONS SHARED ================= */
-    .container {
+    /* INTEGRATION DIRECTORY */
+    .section-container {
       max-width: 1140px;
-      margin: 0 auto;
+      margin: 26px auto 48px;
       padding: 0 24px;
     }
 
     .section-header {
-      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    .section-header h2 {
-      font-size: 21px;
+    .section-title {
+      font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: #ffffff;
-      margin-bottom: 4px;
     }
 
-    .section-header p {
-      font-size: 13px;
-      color: var(--text-muted);
+    .section-sub {
+      font-size: 12.5px;
+      color: #8b92a8;
     }
 
-    /* ================= INTEGRATIONS DIRECTORY ================= */
-    .integrations-section {
-      padding: 24px 0 44px;
-    }
-
-    .controls-row {
+    .controls-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -337,66 +214,160 @@ html
       margin-bottom: 22px;
     }
 
-    .search-wrapper {
+    .search-wrap {
       position: relative;
       flex: 1 1 320px;
       max-width: 440px;
     }
 
-    .search-wrapper svg {
+    .search-wrap svg {
       position: absolute;
-      left: 13px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
       width: 15px;
       height: 15px;
-      stroke: var(--text-muted);
+      color: #64748b;
     }
 
-    .search-wrapper input {
+    .search-wrap input {
       width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-glass);
+      background: rgba(13, 17, 30, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 10px;
-      padding: 9px 14px 9px 38px;
+      padding: 10px 14px 10px 38px;
       color: #ffffff;
-      font-size: 13px;
-      font-family: inherit;
+      font-size: 12.5px;
       outline: none;
-      transition: border-color 0.2s;
     }
 
-    .search-wrapper input::placeholder { color: #64748b; }
-    .search-wrapper input:focus { border-color: var(--accent-cyan); }
+    .search-wrap input:focus { border-color: #38bdf8; }
 
-    .category-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 7px; }
 
-    .tab-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-glass);
-      color: var(--text-muted);
-      font-size: 12px;
+    .filter-pill {
+      background: rgba(13, 17, 30, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      font-size: 11.5px;
       font-weight: 500;
-      padding: 7px 13px;
+      padding: 8px 13px;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.18s;
     }
 
-    .tab-btn:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.2); }
-
-    .tab-btn.active {
-      background: rgba(59, 130, 246, 0.18);
+    .filter-pill:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.2); }
+    .filter-pill.active {
+      background: rgba(56, 189, 248, 0.15);
       border-color: rgba(56, 189, 248, 0.45);
       color: #ffffff;
     }
 
-    /* Glassmorphism Integration Cards Grid */
+    /* GLASSMORPHISM CARDS */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-Use code with caution.
+      gap: 16px;
+    }
+
+    .glass-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(17, 23, 41, 0.78) 0%, rgba(10, 13, 24, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .corner-glow {
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      filter: blur(30px);
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
+    }
+
+    .app-identity { display: flex; align-items: center; gap: 10px; }
+
+    .app-logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      place-items: center;
+    }
+
+    .app-logo-box svg { width: 18px; height: 18px; }
+    .app-name { font-size: 14px; font-weight: 600; color: #ffffff; }
+
+    .status-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-explore {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .btn-connect {
+      background: none;
+      border: none;
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
