@@ -139,3 +139,147 @@
         <div class="tile" data-app="Slack"></div>
         <div class="tile" data-app="Drive"></div>
         <div class="tile" data-app="Copilot"></div>
+    <div class="refl">
+      <div class="tile" data-app="ChatGPT"></div>
+      <div class="tile" data-app="Claude"></div>
+      <div class="tile" data-app="GitHub"></div>
+      <div class="tile" data-app="Gmail"></div>
+      <div class="tile" data-app="Gemini"></div>
+      <div class="tile" data-app="Perplexity"></div>
+      <div class="tile" data-app="Jira"></div>
+      <div class="tile" data-app="Notion"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="integrations">
+  <h2>Connect anything to everything</h2>
+  <div class="bar">
+    <input type="text" id="searchInput" placeholder="Search for workflows, AI assistants, apps..." />
+    <div class="pills" id="filterPills">
+      <button class="pill active" data-cat="all">All Apps</button>
+      <button class="pill" data-cat="ai">AI Assistants</button>
+      <button class="pill" data-cat="gemini">Gemini AI</button>
+      <button class="pill" data-cat="dev">Development</button>
+      <button class="pill" data-cat="prod">Productivity</button>
+      <button class="pill" data-cat="storage">Storage</button>
+    </div>
+  </div>
+  <div class="grid" id="cardsGrid">
+    <div class="card" data-cat="ai"><div class="glow" style="background:#10a37f"></div><div><div class="cid"><div class="cico" data-app="ChatGPT" data-dark></div><span>ChatGPT</span></div><p class="cdesc">Connect OpenAI models to draft code, brainstorm architecture, and reason across isolated project contexts.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
+    <div class="card" data-cat="ai"><div class="glow" style="background:#d97757"></div><div><div class="cid"><div class="cico" data-app="Claude" data-dark></div><span>Claude</span></div><p class="cdesc">Integrate Anthropic Claude for deep document synthesis, complex coding tasks, and structured approvals.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
+    <div class="card" data-cat="dev"><div class="glow" style="background:#a855f7"></div><div><div class="cid"><div class="cico" data-app="GitHub" data-dark></div><span>GitHub</span></div><p class="cdesc">Sync repositories, inspect diffs, and review AI-proposed pull requests before code touches your branch.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
+    <div class="card" data-cat="prod"><div class="glow" style="background:#ea4335"></div><div><div class="cid"><div class="cico" data-app="Gmail" data-dark></div><span>Gmail</span></div><p class="cdesc">Draft replies, summarize threads, and route project updates with strict user-controlled send permissions.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
+    <div class="card" data-cat="ai gemini"><div class="glow" style="background:#3b82f6"></div><div><div class="cid"><div class="cico" data-app="Gemini" data-dark></div><span>Gemini API</span></div><p class="cdesc">Direct multimodal reasoning across codebases, UI mockups, and project files powered by Google Gemini API.</p></div><div class="cfoot"><a href="#gemini-api" class="btn-gs" style="text-decoration:none">Open Tab</a><button class="btn-cn" onclick="document.getElementById('geminiApiKey').focus()">Connect</button></div></div>
+    <div class="card" data-cat="ai"><div class="glow" style="background:#20808d"></div><div><div class="cid"><div class="cico" data-app="Perplexity" data-dark></div><span>Perplexity</span></div><p class="cdesc">Bring cited live web research and technical verification directly into your active project context.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
+    <div class="card" data-cat="dev prod"><div class="glow" style="background:#2684ff"></div><div><div class="cid"><div class="cico" data-app="Jira" data-dark></div><span>Jira</span></div><p class="cdesc">Turn AI planning sessions into structured sprint tickets, epics, and traceable project task logs.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
+    <div class="card" data-cat="prod storage"><div class="glow" style="background:#94a3b8"></div><div><div class="cid"><div class="cico" data-app="Notion" data-dark></div><span>Notion</span></div><p class="cdesc">Sync specs, wikis, and product roadmaps so authorized AI assistants share up-to-date project knowledge.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
+  </div>
+</section>
+<section class="sec" id="gemini-api">
+  <div class="gem-studio">
+    <div class="gem-top">
+      <div class="gem-brand"><div class="cico" data-app="Gemini" data-dark></div><span>Gemini API Studio</span></div>
+      <span id="gemStatus" style="font-size:11.5px;color:#7dd3fc">Direct API Ready</span>
+    </div>
+    <div class="gem-row">
+      <input type="password" id="geminiApiKey" placeholder="Paste your Gemini API Key (AIzaSy...)" />
+      <select id="geminiModel">
+        <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Multimodal)</option>
+        <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Reasoning &amp; Code)</option>
+      </select>
+      <button class="btn-gs" id="saveKeyBtn" type="button">Save Key</button>
+    </div>
+    <div class="gem-ask">
+      <textarea id="geminiPrompt" placeholder="Ask Gemini directly (e.g., 'Design a 5-step project workflow for AI Nexus')..."></textarea>
+      <button class="btn-gem" id="runGeminiBtn" type="button">Run Gemini ✦</button>
+    </div>
+    <div class="gem-res" id="geminiOutput">Gemini response will appear here...</div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <h2>Core AI Nexus Features</h2>
+  <div class="grid">
+    <div class="fcard"><div class="fnum">01</div><h3>Multiple Independent AI Workspaces</h3><p>Run ChatGPT, Claude, Gemini, and Perplexity in dedicated spaces without cross-contamination.</p></div>
+    <div class="fcard"><div class="fnum">02</div><h3>Separate Project Workspaces</h3><p>Isolate files, conversations, prompts, and tasks cleanly inside every individual project.</p></div>
+    <div class="fcard"><div class="fnum">03</div><h3>Intelligent Prompt Routing</h3><p>Send research, coding, or planning prompts to the right AI model from a shared prompt library.</p></div>
+    <div class="fcard"><div class="fnum">04</div><h3>Centralized Project Files</h3><p>Manage all documents, specs, and codebases in one structured, searchable file manager.</p></div>
+    <div class="fcard"><div class="fnum">05</div><h3>Controlled AI Access Permissions</h3><p>Decide explicitly which AI assistant can read or reference specific project resources.</p></div>
+    <div class="fcard"><div class="fnum">06</div><h3>AI Collaboration</h3><p>Selectively bridge context between authorized AI assistants when coordinating complex tasks.</p></div>
+    <div class="fcard"><div class="fnum">07</div><h3>Approval-Based Editing</h3><p>Review every AI-proposed file or code modification in Pending Approvals before applying changes.</p></div>
+    <div class="fcard"><div class="fnum">08</div><h3>Expandable Integrations</h3><p>Plug in new AI models, developer tools, and storage apps seamlessly as your workflow grows.</p></div>
+  </div>
+</section>
+
+<script src="photo.js"></script>
+<script>
+const searchInput = document.getElementById("searchInput");
+const filterPills = document.getElementById("filterPills");
+const cards = document.querySelectorAll("#cardsGrid .card");
+let activeCat = "all";
+
+function filterCards() {
+  const q = searchInput.value.toLowerCase();
+  cards.forEach((card) => {
+    const matchCat = activeCat === "all" || card.dataset.cat.includes(activeCat);
+    const matchText = card.innerText.toLowerCase().includes(q);
+    card.style.display = matchCat && matchText ? "flex" : "none";
+  });
+}
+
+searchInput.addEventListener("input", filterCards);
+filterPills.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("pill")) return;
+  document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+  e.target.classList.add("active");
+  activeCat = e.target.dataset.cat;
+  filterCards();
+});
+
+const keyInput = document.getElementById("geminiApiKey");
+const statusEl = document.getElementById("gemStatus");
+const outputEl = document.getElementById("geminiOutput");
+const runBtn = document.getElementById("runGeminiBtn");
+
+if (localStorage.getItem("ai_nexus_gemini_key")) {
+  keyInput.value = localStorage.getItem("ai_nexus_gemini_key");
+  statusEl.textContent = "API Key loaded";
+}
+
+document.getElementById("saveKeyBtn").addEventListener("click", () => {
+  const k = keyInput.value.trim();
+  if (!k) return (statusEl.textContent = "Enter an API key first");
+  localStorage.setItem("ai_nexus_gemini_key", k);
+  statusEl.textContent = "Key saved locally";
+});
+
+runBtn.addEventListener("click", async () => {
+  const apiKey = keyInput.value.trim();
+  const prompt = document.getElementById("geminiPrompt").value.trim();
+  const model = document.getElementById("geminiModel").value;
+  if (!apiKey) { outputEl.textContent = "Please paste your Gemini API key above first."; return; }
+  if (!prompt) return;
+  runBtn.disabled = true;
+  statusEl.textContent = "Running " + model + "...";
+  outputEl.textContent = "Generating response...";
+  try {
+    const res = await fetch(`https://googleapis.com{model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || "Request failed");
+    outputEl.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "No output.";
+    statusEl.textContent = "Done (" + model + ")";
+  } catch (err) {
+    statusEl.textContent = "Error";
+    outputEl.textContent = "Error: " + err.message;
+  } finally {
+    runBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
