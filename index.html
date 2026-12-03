@@ -15,9 +15,9 @@
   .acts{display:flex;align-items:center;gap:14px}
   .login{color:#cbd5e1;text-decoration:none;font-size:12.5px}
   .btn-top{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:12px;padding:7px 15px;border-radius:8px;text-decoration:none}
-  .hero{max-width:1100px;margin:0 auto;padding:44px 20px 10px;text-align:center}
+  .hero{max-width:1100px;margin:0 auto;padding:42px 20px 10px;text-align:center}
   .hero h1{font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-.025em;margin-bottom:12px}
-  .hero p{color:#8b92a8;font-size:13.5px;max-width:500px;margin:0 auto 32px;line-height:1.55}
+  .hero p{color:#8b92a8;font-size:13.5px;max-width:500px;margin:0 auto 30px;line-height:1.55}
   .stage{position:relative;max-width:920px;margin:0 auto;padding-bottom:18px}
   .stage::before{content:"";position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);width:82%;height:180px;background:radial-gradient(ellipse,rgba(99,102,241,.28),rgba(56,189,248,.12) 50%,transparent 75%);pointer-events:none}
   .rows{display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2}
@@ -29,7 +29,7 @@
   .r3 .tile{width:60px;height:60px;border-radius:15px;opacity:.96}
   .r4 .tile{width:68px;height:68px;border-radius:16px;opacity:1}
   .tile:hover{transform:translateY(-6px) scale(1.07)}
-  .tile img{width:56%;height:56%;object-fit:contain}
+  .tile svg{width:54%;height:54%}
   .refl{display:flex;justify-content:center;gap:22px;margin-top:6px;transform:scaleY(-1);opacity:.26;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 78%);mask-image:linear-gradient(to top,#000 0%,transparent 78%)}
   .refl .tile{width:68px;height:68px;border-radius:16px;box-shadow:none}
   .sec{max-width:1100px;margin:26px auto 50px;padding:0 24px}
@@ -44,7 +44,7 @@
   .glow{position:absolute;bottom:-30px;left:15%;right:15%;height:70px;filter:blur(28px);opacity:.38;pointer-events:none}
   .cid{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;margin-bottom:10px}
   .cico{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.08);display:grid;place-items:center}
-  .cico img{width:18px;height:18px;object-fit:contain}
+  .cico svg{width:17px;height:17px}
   .cdesc{font-size:11.5px;line-height:1.5;color:#8b92a8;margin-bottom:20px}
   .cfoot{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
   .btn-gs{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#e2e8f0;font-size:11px;padding:6px 12px;border-radius:7px}
@@ -71,50 +71,26 @@
   <div class="stage" id="ecosystem">
     <div class="rows">
       <div class="r r1">
-        <div class="tile"><img src="https://simpleicons.org" alt="Mistral"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="HuggingFace"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Meta AI"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Linear"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Jira"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="VS Code"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Figma"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Slack"></div>
+        <div class="tile" title="Mistral"><svg viewBox="0 0 24 24" fill="#F59E0B"><rect x="4" y="4" width="4" height="16"/><rect x="16" y="4" width="4" height="16"/><rect x="10" y="9" width="4" height="6"/></svg></div>
+        <div class="tile" title="Meta AI"><svg viewBox="0 0 24 24" fill="none" stroke="#0668E1" stroke-width="2.5"><circle cx="12" cy="12" r="8"/></svg></div>
+        <div class="tile" title="Linear"><svg viewBox="0 0 24 24" fill="#5E6AD2"><circle cx="12" cy="12" r="9"/></svg></div>
+        <div class="tile" title="Jira"><svg viewBox="0 0 24 24" fill="#0052CC"><polygon points="12,2 22,12 12,22 2,12"/></svg></div>
+        <div class="tile" title="VS Code"><svg viewBox="0 0 24 24" fill="#007ACC"><path d="M17 2l5 2.5v15L17 22l-9-8-4 3-2-1.5L7 12 2 8.5 4 7l4 3 9-8z"/></svg></div>
+        <div class="tile" title="Figma"><svg viewBox="0 0 24 24" fill="#F24E1E"><circle cx="12" cy="7" r="4"/><circle cx="12" cy="17" r="4" fill="#0ACF83"/></svg></div>
+        <div class="tile" title="Slack"><svg viewBox="0 0 24 24" fill="#E01E5A"><rect x="3" y="8" width="18" height="3" rx="1.5"/><rect x="3" y="13" width="18" height="3" rx="1.5"/><rect x="8" y="3" width="3" height="18" rx="1.5"/><rect x="13" y="3" width="3" height="18" rx="1.5"/></svg></div>
+        <div class="tile" title="Dropbox"><svg viewBox="0 0 24 24" fill="#0061FF"><polygon points="12,4 20,9 12,14 4,9"/><polygon points="12,12 20,17 12,22 4,17"/></svg></div>
       </div>
       <div class="r r2">
-        <div class="tile"><img src="https://simpleicons.org" alt="Drive"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Notion"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Perplexity"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Gemini"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Claude"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="ChatGPT"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="GitHub"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Gmail"></div>
+        <div class="tile" title="Google Drive"><svg viewBox="0 0 24 24"><polygon fill="#0F9D58" points="8.5,3 15.5,3 9,14.5 2,14.5"/><polygon fill="#FFCD40" points="15.5,3 22,14.5 15.5,14.5 9,3"/><polygon fill="#4285F4" points="2,14.5 22,14.5 18.5,20.5 5.5,20.5"/></svg></div>
+        <div class="tile" title="Notion"><svg viewBox="0 0 24 24" fill="#111"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8v8M9 8l6 8M15 8v8" stroke="#fff" stroke-width="1.8"/></svg></div>
+        <div class="tile" title="Perplexity"><svg viewBox="0 0 24 24" fill="none" stroke="#20808D" stroke-width="2.2"><path d="M12 2v20M4 6l16 12M20 6L4 18M6 4h12v16H6z"/></svg></div>
+        <div class="tile" title="Gemini"><svg viewBox="0 0 24 24" fill="#4285F4"><path d="M12 2C12 7.8 16.2 12 22 12C16.2 12 12 16.2 12 22C12 16.2 7.8 12 2 12C7.8 12 12 7.8 12 2Z"/></svg></div>
+        <div class="tile" title="Claude"><svg viewBox="0 0 24 24" fill="#D97757"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"/></svg></div>
+        <div class="tile" title="ChatGPT"><svg viewBox="0 0 24 24" fill="#10A37F"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="#fff"/></svg></div>
+        <div class="tile" title="GitHub"><svg viewBox="0 0 24 24" fill="#181717"><circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="11" r="1.3" fill="#fff"/><circle cx="14.5" cy="11" r="1.3" fill="#fff"/></svg></div>
+        <div class="tile" title="Gmail"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg></div>
       </div>
       <div class="r r3">
-        <div class="tile"><img src="https://simpleicons.org" alt="Figma"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Slack"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Drive"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Copilot"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="VS Code"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Jira"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Dropbox"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Discord"></div>
-      </div>
-      <div class="r r4">
-        <div class="tile"><img src="https://simpleicons.org" alt="ChatGPT"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Claude"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="GitHub"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Gmail"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Gemini"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Perplexity"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Jira"></div>
-        <div class="tile"><img src="https://simpleicons.org" alt="Notion"></div>
-      </div>
-    </div>
-    <div class="refl">
-      <div class="tile"><img src="https://simpleicons.org" alt=""></div>
-      <div class="tile"><img src="https://simpleicons.org" alt=""></div>
-      <div class="tile"><img src="https://simpleicons.org" alt=""></div>
-      <div class="tile"><img src="https://simpleicons.org" alt=""></div>
-      <div class="tile"><img src="https://simpleicons.org" alt=""></div>
-      <div class="tile"><img src="https://simpleicons.org" alt=""></div>
+        <div class="tile" title="Figma"><svg viewBox="0 0 24 24" fill="#F24E1E"><circle cx="12" cy="7" r="4"/><circle cx="12" cy="17" r="4" fill="#0ACF83"/></svg></div>
+        <div class="tile" title="Slack"><svg viewBox="0 0 24 24" fill="#E01E5A"><rect x="3" y="8" width="18" height="3" rx="1.5"/><rect x="3" y="13" width="18" height="3" rx="1.5"/><rect x="8" y="3" width="3" height="18" rx="1.5"/><rect x="13" y="3" width="3" height="18" rx="1.5"/></svg></div>
+        <div class="tile" title="Google Drive"><svg viewBox="0 0 24 24"><polygon fill="#0F9D58" points="8.5,3 15.5,3 9,14.5 2,14.5"/><polygon fill="#FFCD40" points="15.5,3 22,14.5 15.5,14.5 9,3"/><polygon fill="#4285F4" points="2,14.5 22,14.5 18.5,20.5 5.5,20.5"/></svg></div>
