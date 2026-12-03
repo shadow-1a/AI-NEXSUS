@@ -18,11 +18,7 @@
       --text-muted: #8b92a8;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -30,11 +26,9 @@
       color: var(--text-main);
       overflow-x: hidden;
       min-height: 100vh;
-      /* Subtle ambient top spotlight */
-      background-image: radial-gradient(circle at 50% 0%, rgba(56, 82, 168, 0.16) 0%, rgba(6, 7, 13, 0) 55%);
+      background-image: radial-gradient(circle at 50% 0%, rgba(56, 82, 168, 0.18) 0%, rgba(6, 7, 13, 0) 55%);
     }
 
-    /* ================= NAVBAR ================= */
     .navbar {
       max-width: 1200px;
       margin: 0 auto;
@@ -68,41 +62,13 @@
       font-size: 13px;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #ffffff; }
 
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: #ffffff;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .nav-login {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-login:hover {
-      color: #fff;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 18px; }
+    .nav-login { color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500; }
+    .nav-login:hover { color: #fff; }
 
     .btn-pill-white {
       background: #ffffff;
@@ -114,17 +80,12 @@
       text-decoration: none;
       transition: transform 0.15s, background 0.2s;
     }
+    .btn-pill-white:hover { background: #e2e8f0; transform: translateY(-1px); }
 
-    .btn-pill-white:hover {
-      background: #e2e8f0;
-      transform: translateY(-1px);
-    }
-
-    /* ================= HERO SECTION ================= */
     .hero {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 72px 24px 30px;
+      padding: 64px 24px 24px;
       text-align: center;
       position: relative;
     }
@@ -145,19 +106,17 @@
       font-size: 15px;
       line-height: 1.6;
       max-width: 560px;
-      margin: 0 auto 48px;
+      margin: 0 auto 44px;
     }
 
-    /* ================= 3D TILTED FLOATING ICON GRID ================= */
     .perspective-stage {
       position: relative;
       max-width: 860px;
       margin: 0 auto;
       perspective: 950px;
-      padding-bottom: 50px;
+      padding-bottom: 40px;
     }
 
-    /* Soft ambient glow beneath floating tiles */
     .perspective-stage::before {
       content: "";
       position: absolute;
@@ -166,7 +125,7 @@
       transform: translate(-50%, -50%);
       width: 75%;
       height: 160px;
-      background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.28) 0%, rgba(6, 7, 13, 0) 70%);
+      background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.3) 0%, rgba(6, 7, 13, 0) 70%);
       pointer-events: none;
       z-index: 0;
     }
@@ -188,26 +147,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow:
-        0 12px 24px rgba(0, 0, 0, 0.65),
-        0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
       cursor: pointer;
     }
 
     .app-tile:hover {
       transform: translateY(-8px) scale(1.05);
-      box-shadow:
-        0 20px 32px rgba(59, 130, 246, 0.35),
-        0 0 0 1px #ffffff inset;
+      box-shadow: 0 20px 32px rgba(59, 130, 246, 0.35), 0 0 0 1px #ffffff inset;
     }
 
-    .app-tile svg {
-      width: 52%;
-      height: 52%;
-    }
+    .app-tile svg { width: 52%; height: 52%; }
 
-    /* Glossy Floor Mirror Reflection (Front Row) */
     .reflection-row {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
@@ -222,7 +173,6 @@
       filter: blur(1px);
     }
 
-    /* ================= DIRECTORY SECTION ================= */
     .directory {
       max-width: 1140px;
       margin: 20px auto 100px;
@@ -236,7 +186,6 @@
       margin-bottom: 20px;
     }
 
-    /* Search & Filter Bar */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -272,22 +221,11 @@
       font-size: 13px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s;
     }
 
-    .search-box input::placeholder {
-      color: #5b6278;
-    }
+    .search-box input:focus { border-color: rgba(129, 140, 248, 0.5); }
 
-    .search-box input:focus {
-      border-color: rgba(129, 140, 248, 0.5);
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .pill-btn {
       background: var(--bg-surface);
@@ -298,21 +236,11 @@
       padding: 9px 16px;
       border-radius: 9px;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
-    .pill-btn:hover {
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.18);
-    }
+    .pill-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.18); }
+    .pill-btn.active { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); color: #ffffff; }
 
-    .pill-btn.active {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-    }
-
-    /* 4-Column Cards Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -332,12 +260,8 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .app-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-hover);
-    }
+    .app-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
 
-    /* Colored corner ambient glow matching each app */
     .card-glow {
       position: absolute;
       bottom: -35px;
@@ -346,21 +270,11 @@
       height: 130px;
       border-radius: 50%;
       filter: blur(32px);
-      opacity: 0.26;
+      opacity: 0.28;
       pointer-events: none;
-      transition: opacity 0.25s;
     }
 
-    .app-card:hover .card-glow {
-      opacity: 0.42;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 
     .card-icon {
       width: 34px;
@@ -373,27 +287,9 @@
       flex-shrink: 0;
     }
 
-    .card-icon svg {
-      width: 19px;
-      height: 19px;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: #fff;
-    }
-
-    .card-desc {
-      font-size: 12px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
+    .card-icon svg { width: 19px; height: 19px; }
+    .card-title { font-size: 15px; font-weight: 600; color: #fff; }
+    .card-desc { font-size: 12px; line-height: 1.55; color: var(--text-muted); margin-bottom: 22px; }
 
     .card-footer {
       display: flex;
@@ -414,14 +310,46 @@
       padding: 7px 12px;
       border-radius: 7px;
       cursor: pointer;
-      transition: background 0.2s, border-color 0.2s;
     }
 
-    .btn-card-start:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
+    .btn-card-start:hover { background: rgba(255, 255, 255, 0.12); }
+    .btn-card-connect { background: none; border: none; color: var(--text-muted); font-size: 12px; font-weight: 500; cursor: pointer; }
+    .btn-card-connect:hover { color: #ffffff; }
 
-    .btn-card-connect {
-      background: none;
-      border: none;
+    @media (max-width: 960px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .tile-grid-3d, .reflection-row { grid-template-columns: repeat(6, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .tile-grid-3d, .reflection-row { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-mark">N</span>
+      AI Nexus
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#integrations">Integrations</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#login" class="nav-login">Login</a>
+      <a href="#get-started" class="btn-pill-white">Get Started</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <h1>Best AI &amp; Software Integrations</h1>
+    <p>
+      Optimize your workflow in one centralized, user-controlled workspace. Connect multiple AI assistants, projects, and tools seamlessly with AI Nexus.
+    </p>
+    <div class="perspective-stage">
+      <div class="tile-grid-3d" id="heroGrid"></div>
