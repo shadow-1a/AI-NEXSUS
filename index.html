@@ -11,9 +11,10 @@
   .nav{max-width:1160px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06)}
   .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;color:#fff;text-decoration:none}
   .logo-dot{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#38bdf8,#6366f1);display:grid;place-items:center;font-size:12px;font-weight:800}
-  .links{display:flex;gap:24px;list-style:none}
-  .links a{color:#8b92a8;text-decoration:none;font-size:12.5px}
+  .links{display:flex;align-items:center;gap:22px;list-style:none}
+  .links a{color:#8b92a8;text-decoration:none;font-size:12.5px;transition:color .2s}
   .links a:hover{color:#fff}
+  .gem-tab{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);color:#7dd3fc !important;font-weight:600;cursor:pointer}
   .acts{display:flex;align-items:center;gap:14px}
   .login{color:#cbd5e1;text-decoration:none;font-size:12.5px}
   .btn-top{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:12px;padding:7px 15px;border-radius:8px;text-decoration:none}
@@ -72,19 +73,39 @@
   .cfoot{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
   .btn-gs{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#e2e8f0;font-size:11px;padding:6px 12px;border-radius:7px;cursor:pointer}
   .btn-cn{background:none;border:none;color:#cbd5e1;font-size:11.5px;cursor:pointer}
+
+  /* DIRECT GEMINI API STUDIO */
+  .gem-studio{background:linear-gradient(160deg,rgba(14,22,42,.92),rgba(8,11,22,.97));border:1px solid rgba(56,189,248,.32);border-radius:16px;padding:22px;box-shadow:0 0 42px rgba(56,189,248,.14)}
+  .gem-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .gem-brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700}
+  .gem-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .gem-row input,.gem-row select{background:#05070e;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:9px 12px;color:#fff;font-size:12.5px;outline:none}
+  .gem-row input{flex:1 1 260px}
+  .gem-ask{display:flex;gap:10px;margin-bottom:12px}
+  .gem-ask textarea{flex:1;background:#05070e;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:11px 14px;color:#fff;font-size:13px;font-family:inherit;resize:vertical;min-height:66px;outline:none}
+  .btn-gem{background:linear-gradient(135deg,#38bdf8,#6366f1);border:none;color:#fff;font-weight:600;font-size:12.5px;padding:0 20px;border-radius:10px;cursor:pointer}
+  .btn-gem:disabled{opacity:.5;cursor:not-allowed}
+  .gem-res{background:#04060c;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:14px;font-size:12.5px;line-height:1.6;color:#cbd5e1;min-height:74px;white-space:pre-wrap}
+
   .fcard{background:#0b0d17;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px}
   .fnum{font-size:11px;font-weight:700;color:#38bdf8;margin-bottom:5px}
   .fcard h3{font-size:13.5px;margin-bottom:5px}
   .fcard p{font-size:11.5px;color:#8b92a8;line-height:1.45}
   @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.r1,.r2{display:none}}
-  @media(max-width:560px){.links{display:none}.grid{grid-template-columns:1fr}.r3,.r4,.refl{flex-wrap:wrap}}
+  @media(max-width:560px){.links{display:none}.grid{grid-template-columns:1fr}.r3,.r4,.refl{flex-wrap:wrap}.gem-ask{flex-direction:column}.btn-gem{padding:11px}}
 </style>
 </head>
 <body>
 
 <nav class="nav">
   <a href="#" class="logo"><span class="logo-dot">N</span>AI Nexus</a>
-  <ul class="links"><li><a href="#home">Home</a></li><li><a href="#ecosystem">Ecosystem</a></li><li><a href="#integrations">Integrations</a></li><li><a href="#features">Features</a></li><li><a href="#about">About</a></li></ul>
+  <ul class="links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#ecosystem">Ecosystem</a></li>
+    <li><a href="#integrations">Integrations</a></li>
+    <li><a href="#gemini-api" class="gem-tab">✦ Gemini API</a></li>
+    <li><a href="#features">Features</a></li>
+  </ul>
   <div class="acts"><a href="#login" class="login">Login</a><a href="#start" class="btn-top">Get Started</a></div>
 </nav>
 
@@ -118,98 +139,3 @@
         <div class="tile" data-app="Slack"></div>
         <div class="tile" data-app="Drive"></div>
         <div class="tile" data-app="Copilot"></div>
-        <div class="tile" data-app="VS Code"></div>
-        <div class="tile" data-app="Jira"></div>
-        <div class="tile" data-app="Dropbox"></div>
-        <div class="tile" data-app="Discord"></div>
-      </div>
-      <div class="r r4">
-        <div class="tile" data-app="ChatGPT"></div>
-        <div class="tile" data-app="Claude"></div>
-        <div class="tile" data-app="GitHub"></div>
-        <div class="tile" data-app="Gmail"></div>
-        <div class="tile" data-app="Gemini"></div>
-        <div class="tile" data-app="Perplexity"></div>
-        <div class="tile" data-app="Jira"></div>
-        <div class="tile" data-app="Notion"></div>
-      </div>
-    </div>
-       <div class="refl">
-      <div class="tile" data-app="ChatGPT"></div>
-      <div class="tile" data-app="Claude"></div>
-      <div class="tile" data-app="GitHub"></div>
-      <div class="tile" data-app="Gmail"></div>
-      <div class="tile" data-app="Gemini"></div>
-      <div class="tile" data-app="Perplexity"></div>
-      <div class="tile" data-app="Jira"></div>
-      <div class="tile" data-app="Notion"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="integrations">
-  <h2>Connect anything to everything</h2>
-  <div class="bar">
-    <input type="text" id="searchInput" placeholder="Search for workflows, AI assistants, apps..." />
-    <div class="pills" id="filterPills">
-      <button class="pill active" data-cat="all">All Apps</button>
-      <button class="pill" data-cat="ai">AI Assistants</button>
-      <button class="pill" data-cat="dev">Development</button>
-      <button class="pill" data-cat="prod">Productivity</button>
-      <button class="pill" data-cat="storage">Storage</button>
-    </div>
-  </div>
-  <div class="grid" id="cardsGrid">
-    <div class="card" data-cat="ai"><div class="glow" style="background:#10a37f"></div><div><div class="cid"><div class="cico" data-app="ChatGPT" data-dark></div><span>ChatGPT</span></div><p class="cdesc">Connect OpenAI models to draft code, brainstorm architecture, and reason across isolated project contexts.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="ai"><div class="glow" style="background:#d97757"></div><div><div class="cid"><div class="cico" data-app="Claude" data-dark></div><span>Claude</span></div><p class="cdesc">Integrate Anthropic Claude for deep document synthesis, complex coding tasks, and structured approvals.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="dev"><div class="glow" style="background:#a855f7"></div><div><div class="cid"><div class="cico" data-app="GitHub" data-dark></div><span>GitHub</span></div><p class="cdesc">Sync repositories, inspect diffs, and review AI-proposed pull requests before code touches your branch.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="prod"><div class="glow" style="background:#ea4335"></div><div><div class="cid"><div class="cico" data-app="Gmail" data-dark></div><span>Gmail</span></div><p class="cdesc">Draft replies, summarize threads, and route project updates with strict user-controlled send permissions.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="ai"><div class="glow" style="background:#3b82f6"></div><div><div class="cid"><div class="cico" data-app="Gemini" data-dark></div><span>Gemini</span></div><p class="cdesc">Multimodal reasoning across large codebases, design mockups, and research documents in one workspace.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="ai"><div class="glow" style="background:#20808d"></div><div><div class="cid"><div class="cico" data-app="Perplexity" data-dark></div><span>Perplexity</span></div><p class="cdesc">Bring cited live web research and technical verification directly into your active project context.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="dev prod"><div class="glow" style="background:#2684ff"></div><div><div class="cid"><div class="cico" data-app="Jira" data-dark></div><span>Jira</span></div><p class="cdesc">Turn AI planning sessions into structured sprint tickets, epics, and traceable project task logs.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="prod storage"><div class="glow" style="background:#94a3b8"></div><div><div class="cid"><div class="cico" data-app="Notion" data-dark></div><span>Notion</span></div><p class="cdesc">Sync specs, wikis, and product roadmaps so authorized AI assistants share up-to-date project knowledge.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-  </div>
-</section>
-
-<section class="sec" id="features">
-  <h2>Core AI Nexus Features</h2>
-  <div class="grid">
-    <div class="fcard"><div class="fnum">01</div><h3>Multiple Independent AI Workspaces</h3><p>Run ChatGPT, Claude, Gemini, and Perplexity in dedicated spaces without cross-contamination.</p></div>
-    <div class="fcard"><div class="fnum">02</div><h3>Separate Project Workspaces</h3><p>Isolate files, conversations, prompts, and tasks cleanly inside every individual project.</p></div>
-    <div class="fcard"><div class="fnum">03</div><h3>Intelligent Prompt Routing</h3><p>Send research, coding, or planning prompts to the right AI model from a shared prompt library.</p></div>
-    <div class="fcard"><div class="fnum">04</div><h3>Centralized Project Files</h3><p>Manage all documents, specs, and codebases in one structured, searchable file manager.</p></div>
-    <div class="fcard"><div class="fnum">05</div><h3>Controlled AI Access Permissions</h3><p>Decide explicitly which AI assistant can read or reference specific project resources.</p></div>
-    <div class="fcard"><div class="fnum">06</div><h3>AI Collaboration</h3><p>Selectively bridge context between authorized AI assistants when coordinating complex tasks.</p></div>
-    <div class="fcard"><div class="fnum">07</div><h3>Approval-Based Editing</h3><p>Review every AI-proposed file or code modification in Pending Approvals before applying changes.</p></div>
-    <div class="fcard"><div class="fnum">08</div><h3>Expandable Integrations</h3><p>Plug in new AI models, developer tools, and storage apps seamlessly as your workflow grows.</p></div>
-  </div>
-</section>
-
-<script src="photo.js"></script>
-<script>
-const searchInput = document.getElementById("searchInput");
-const filterPills = document.getElementById("filterPills");
-const cards = document.querySelectorAll("#cardsGrid .card");
-let activeCat = "all";
-
-function filterCards() {
-  const q = searchInput.value.toLowerCase();
-  cards.forEach((card) => {
-    const matchCat = activeCat === "all" || card.dataset.cat.includes(activeCat);
-    const matchText = card.innerText.toLowerCase().includes(q);
-    card.style.display = matchCat && matchText ? "flex" : "none";
-  });
-}
-
-searchInput.addEventListener("input", filterCards);
-filterPills.addEventListener("click", (e) => {
-  if (!e.target.classList.contains("pill")) return;
-  document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
-  e.target.classList.add("active");
-  activeCat = e.target.dataset.cat;
-  filterCards();
-});
-</script>
-</body>
-</html>
-
