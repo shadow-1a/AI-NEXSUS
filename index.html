@@ -571,6 +571,230 @@ runBtn.addEventListener("click", async () => {
   }
 });
 </script>
+ <!-- AI NEXUS BUILT-IN SITE ASSISTANT WIDGET -->
+<style>
+  #nexusBotBtn {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 99980;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 0 26px rgba(56, 189, 248, 0.5), 0 12px 28px rgba(0, 0, 0, 0.8);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  #nexusBotBtn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 36px rgba(255, 255, 255, 0.65), 0 16px 32px rgba(0, 0, 0, 0.85);
+  }
+  #nexusBotPanel {
+    position: fixed;
+    bottom: 78px;
+    right: 22px;
+    z-index: 99985;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    background: linear-gradient(165deg, rgba(14, 19, 36, 0.96), rgba(7, 10, 20, 0.98));
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 38px rgba(56, 189, 248, 0.16);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #nexusBotPanel.open { display: flex; }
+  .nb-head {
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nb-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; }
+  .nb-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+  .nb-msgs {
+    padding: 14px;
+    height: 290px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .nb-msg { padding: 9px 12px; border-radius: 12px; max-width: 86%; white-space: pre-wrap; }
+  .nb-bot { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.09); color: #e2e8f0; align-self: flex-start; }
+  .nb-user { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; align-self: flex-end; }
+  .nb-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+  .nb-chip {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #7dd3fc;
+    font-size: 10.5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .nb-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: #05070e;
+  }
+  .nb-input-row input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    padding: 8px 11px;
+    color: #fff;
+    font-size: 12px;
+    outline: none;
+  }
+  .nb-send {
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    font-size: 12px;
+    padding: 0 14px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+</style>
+
+<button type="button" id="nexusBotBtn">✦ Ask AI Nexus</button>
+
+<div id="nexusBotPanel">
+  <div class="nb-head">
+    <div class="nb-title"><span class="nb-dot"></span> AI Nexus Assistant</div>
+    <button type="button" id="nbClose" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px">✕</button>
+  </div>
+  <div class="nb-msgs" id="nbMsgs">
+    <div class="nb-msg nb-bot">Hi! I'm the built-in AI for **AI Nexus**. Ask me anything about our workspaces, integrations, permissions, approvals, or Gemini API setup!</div>
+  </div>
+  <div class="nb-chips">
+    <button type="button" class="nb-chip" data-q="What is AI Nexus?">What is AI Nexus?</button>
+    <button type="button" class="nb-chip" data-q="Which apps can I connect?">Supported Apps</button>
+    <button type="button" class="nb-chip" data-q="How do Pending Approvals work?">Pending Approvals</button>
+    <button type="button" class="nb-chip" data-q="How do I connect Gemini API?">Gemini API Setup</button>
+  </div>
+  <form class="nb-input-row" id="nbForm">
+    <input type="text" id="nbInput" placeholder="Ask about AI Nexus..." autocomplete="off" />
+    <button type="submit" class="nb-send">Send</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  const btn = document.getElementById("nexusBotBtn");
+  const panel = document.getElementById("nexusBotPanel");
+  const msgs = document.getElementById("nbMsgs");
+  const input = document.getElementById("nbInput");
+
+  btn.onclick = () => panel.classList.toggle("open");
+  document.getElementById("nbClose").onclick = () => panel.classList.remove("open");
+
+  const SITE_KNOWLEDGE = [
+    {
+      keys: ["what is", "about", "nexus", "platform", "purpose"],
+      ans: "AI Nexus is an integrated workspace platform that brings ChatGPT, Claude, Gemini, Perplexity, GitHub, Gmail, Jira, and Notion together into isolated, permission-controlled project workspaces."
+    },
+    {
+      keys: ["app", "integration", "connect", "tool", "supported"],
+      ans: "You can connect AI Assistants (ChatGPT, Claude, Gemini, Perplexity, Copilot, Mistral), Dev tools (GitHub, VS Code, Jira, Linear), and Productivity/Storage apps (Gmail, Notion, Google Drive, Slack, Figma, Dropbox)."
+    },
+    {
+      keys: ["approval", "edit", "safe", "review", "change"],
+      ans: "With Approval-Based Editing, no AI can overwrite your files or push code automatically. Every AI-proposed modification goes to Pending Approvals for your explicit review first."
+    },
+    {
+      keys: ["permission", "access", "privacy", "security", "isolate", "workspace"],
+      ans: "Every project lives in its own isolated workspace. You control exactly which AI assistant can read or reference specific project files—preventing cross-contamination between models."
+    },
+    {
+      keys: ["gemini", "api", "key", "studio"],
+      ans: "Click the '✦ Gemini API' tab in the top bar (or scroll to Gemini API Studio), paste your Google AI Studio API key (AIzaSy...), and run prompts directly on gemini-2.5-flash or gemini-2.5-pro."
+    },
+    {
+      keys: ["login", "sign in", "account", "register"],
+      ans: "Click 'Login' in the top-right navigation bar to open the AI Nexus Sign In / Create Account overlay and unlock your saved workspaces."
+    }
+  ];
+
+  function addMessage(text, sender) {
+    const div = document.createElement("div");
+    div.className = "nb-msg " + (sender === "user" ? "nb-user" : "nb-bot");
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  async function askSiteAI(question) {
+    addMessage(question, "user");
+    const q = question.toLowerCase();
+    const savedKey = (document.getElementById("geminiApiKey")?.value || localStorage.getItem("ai_nexus_gemini_key") || "").trim();
+
+    // If user saved a Gemini API key, answer dynamically with full site context
+    if (savedKey) {
+      const thinking = addMessage("Thinking with Gemini...", "bot");
+      try {
+        const systemPrompt = `You are the official AI Nexus website assistant. Answer concisely and helpfully based on AI Nexus features:
+1. Multiple Independent AI Workspaces (ChatGPT, Claude, Gemini, Perplexity without cross-contamination).
+2. Separate Project Workspaces (isolated files, prompts, conversations, tasks).
+3. Intelligent Prompt Routing, Centralized Project Files, Controlled AI Access Permissions, AI Collaboration, Approval-Based Editing (Pending Approvals), and Expandable Integrations (GitHub, Gmail, Jira, Notion, Slack, Figma, Drive).
+4. Users can test Gemini directly in the Gemini API Studio section or sign in via the Login button.
+User question: ${question}`;
+
+        const res = await fetch(`https://googleapis.com{encodeURIComponent(savedKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: systemPrompt }] }] })
+        });
+        const data = await res.json();
+        if (res.ok && data.candidates?.[0]?.content?.parts?.[0]?.text) {
+          thinking.textContent = data.candidates[0].content.parts[0].text;
+          return;
+        }
+      } catch (_) {}
+      thinking.remove();
+    }
+
+    // Built-in instant knowledge base fallback (works offline & without an API key)
+    const match = SITE_KNOWLEDGE.find((item) => item.keys.some((k) => q.includes(k)));
+    if (match) {
+      addMessage(match.ans, "bot");
+    } else {
+      addMessage("AI Nexus lets you run ChatGPT, Claude, Gemini, and Perplexity in separate project workspaces with strict file permissions, GitHub/Jira/Notion sync, and Pending Approvals. Try asking about 'integrations', 'permissions', 'approvals', or 'Gemini API'!", "bot");
+    }
+  }
+
+  document.getElementById("nbForm").onsubmit = (e) => {
+    e.preventDefault();
+    const val = input.value.trim();
+    if (!val) return;
+    input.value = "";
+    askSiteAI(val);
+  };
+
+  document.querySelectorAll(".nb-chip").forEach((chip) => {
+    chip.onclick = () => askSiteAI(chip.dataset.q);
+  });
+})();
+</script>
+
 </body>
 </html>
 
