@@ -15,23 +15,6 @@
   .links a{color:#8b92a8;text-decoration:none;font-size:12px;transition:color .2s}
   .links a:hover{color:#fff}
   .gem-tab{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);color:#7dd3fc !important;font-weight:600}
-  .acts{display:flex;align-items:center;gap:14px}<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="color-scheme" content="light dark" />
-<title>AI Nexus — Best App & Software Integrations</title>
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#05060b;color:#fff;overflow-x:hidden;background-image:radial-gradient(ellipse 65% 38% at 50% 0%,rgba(59,130,246,.16),transparent 70%)}
-  .nav{max-width:1160px;margin:0 auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.05)}
-  .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15.5px;color:#fff;text-decoration:none}
-  .logo-dot{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#38bdf8,#6366f1);display:grid;place-items:center;font-size:12px;font-weight:800}
-  .links{display:flex;align-items:center;gap:22px;list-style:none}
-  .links a{color:#8b92a8;text-decoration:none;font-size:12px;transition:color .2s}
-  .links a:hover{color:#fff}
-  .gem-tab{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);color:#7dd3fc !important;font-weight:600}
   .acts{display:flex;align-items:center;gap:14px}
   .login{color:#cbd5e1;text-decoration:none;font-size:12px}
   .btn-top{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-size:11.5px;padding:6px 14px;border-radius:7px;text-decoration:none}
@@ -77,22 +60,13 @@
   .aisle{width:34px}
 
   .tile{
-    --lift: 0px;
-    --scale: 1;
-    --glow: 0;
     width:68px;height:68px;
-    background:linear-gradient(160deg,rgba(255,255,255,calc(.68 + var(--glow) * .26)) 0%,rgba(235,242,252,calc(.52 + var(--glow) * .32)) 100%) !important;
+    background:linear-gradient(160deg,rgba(255,255,255,.68) 0%,rgba(235,242,252,.52) 100%) !important;
     border:1.5px solid rgba(255,255,255,.95) !important;
     border-radius:16px;
     display:grid;place-items:center;
-    transform:translateY(var(--lift)) scale(var(--scale));
-    box-shadow:
-      0 0 calc(22px + var(--glow) * 16px) rgba(255,255,255,calc(.45 + var(--glow) * .45)),
-      0 0 calc(36px + var(--glow) * 24px) rgba(186,230,253,calc(.15 + var(--glow) * .4)),
-      0 14px 26px rgba(0,0,0,.78),
-      inset 0 2px 3px #ffffff,
-      inset 0 -3px 6px rgba(255,255,255,.35);
-    transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1),background .28s ease;
+    box-shadow:0 0 22px rgba(255,255,255,.45),0 14px 26px rgba(0,0,0,.78),inset 0 2px 3px #ffffff,inset 0 -3px 6px rgba(255,255,255,.35);
+    transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,filter .22s ease;
     will-change:transform;
     cursor:pointer;
   }
@@ -149,201 +123,7 @@
   @media(max-width:560px){.links{display:none}.grid{grid-template-columns:1fr}.r3,.r4,.r5,.refl{flex-wrap:wrap}.aisle{display:none}}
 </style>
 </head>
-<body>
-<nav class="nav">
-  <a href="#" class="logo"><span class="logo-dot">N</span>AI Nexus</a>
-  <ul class="links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#ecosystem">Ecosystem</a></li>
-    <li><a href="#integrations">Integrations</a></li>
-    <li><a href="#gemini-api" class="gem-tab">✦ Gemini API</a></li>
-    <li><a href="#features">Features</a></li>
-  </ul>
-  <div class="acts"><a href="#login" class="login">Login</a><a href="#start" class="btn-top">Get Started</a></div>
-</nav>
-
-<section class="hero" id="home">
-  <h1>Best App &amp; Software Integrations</h1>
-  <p>Bring your favourite AI assistants, applications and productivity tools together in one connected ecosystem.</p>
-  <div class="stage" id="ecosystem">
-    <div class="floor-plane">
-      <div class="r r1">
-        <div class="tile" data-app="Mistral"></div><div class="tile" data-app="HuggingFace"></div><div class="tile" data-app="Meta"></div><div class="tile" data-app="Linear"></div>
-        <span class="aisle"></span>
-        <div class="tile" data-app="Jira"></div><div class="tile" data-app="VS Code"></div><div class="tile" data-app="Figma"></div><div class="tile" data-app="Slack"></div>
-      </div>
-      <div class="r r2">
-        <div class="tile" data-app="Drive"></div><div class="tile" data-app="Notion"></div><div class="tile" data-app="Perplexity"></div><div class="tile" data-app="Gemini"></div>
-        <span class="aisle"></span>
-        <div class="tile" data-app="Claude"></div><div class="tile" data-app="ChatGPT"></div><div class="tile" data-app="GitHub"></div><div class="tile" data-app="Gmail"></div>
-      </div>
-      <div class="r r3">
-        <div class="tile" data-app="Figma"></div><div class="tile" data-app="Slack"></div><div class="tile" data-app="Drive"></div><div class="tile" data-app="Copilot"></div>
-        <span class="aisle"></span>
-        <div class="tile" data-app="VS Code"></div><div class="tile" data-app="Jira"></div><div class="tile" data-app="Dropbox"></div><div class="tile" data-app="Discord"></div>
-      </div>
-      <div class="r r4">
-        <div class="tile" data-app="Dropbox"></div><div class="tile" data-app="Linear"></div><div class="tile" data-app="Meta"></div><div class="tile" data-app="Claude"></div>
-        <span class="aisle"></span>
-        <div class="tile" data-app="Perplexity"></div><div class="tile" data-app="Copilot"></div><div class="tile" data-app="Figma"></div><div class="tile" data-app="Slack"></div>
-      </div>
-      <div class="r r5">
-        <div class="tile" data-app="ChatGPT"></div><div class="tile" data-app="Claude"></div><div class="tile" data-app="GitHub"></div><div class="tile" data-app="Gmail"></div>
-        <span class="aisle"></span>
-        <div class="tile" data-app="Gemini"></div><div class="tile" data-app="Perplexity"></div><div class="tile" data-app="Jira"></div><div class="tile" data-app="Notion"></div>
-      </div>
-    </div>
-    <div class="refl">
-      <div class="tile" data-app="ChatGPT"></div><div class="tile" data-app="Claude"></div><div class="tile" data-app="GitHub"></div><div class="tile" data-app="Gmail"></div>
-      <span class="aisle"></span>
-      <div class="tile" data-app="Gemini"></div><div class="tile" data-app="Perplexity"></div><div class="tile" data-app="Jira"></div><div class="tile" data-app="Notion"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="integrations">
-  <h2>Connect anything to everything</h2>
-  <div class="bar">
-    <input type="text" id="searchInput" placeholder="Search for workflows, AI assistants, apps..." />
-    <div class="pills" id="filterPills">
-      <button class="pill active" data-cat="all">All Apps</button>
-      <button class="pill" data-cat="ai">AI Assistants</button>
-      <button class="pill" data-cat="gemini">Gemini AI</button>
-      <button class="pill" data-cat="dev">Development</button>
-      <button class="pill" data-cat="prod">Productivity</button>
-      <button class="pill" data-cat="storage">Storage</button>
-    </div>
-  </div>
-  <div class="grid" id="cardsGrid">
-    <div class="card" data-cat="ai"><div class="glow" style="background:#10a37f"></div><div><div class="cid"><div class="cico" data-app="ChatGPT" data-dark></div><span>ChatGPT</span></div><p class="cdesc">Connect OpenAI models to draft code, brainstorm architecture, and reason across isolated project contexts.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="ai"><div class="glow" style="background:#d97757"></div><div><div class="cid"><div class="cico" data-app="Claude" data-dark></div><span>Claude</span></div><p class="cdesc">Integrate Anthropic Claude for deep document synthesis, complex coding tasks, and structured approvals.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="dev"><div class="glow" style="background:#a855f7"></div><div><div class="cid"><div class="cico" data-app="GitHub" data-dark></div><span>GitHub</span></div><p class="cdesc">Sync repositories, inspect diffs, and review AI-proposed pull requests before code touches your branch.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="prod"><div class="glow" style="background:#ea4335"></div><div><div class="cid"><div class="cico" data-app="Gmail" data-dark></div><span>Gmail</span></div><p class="cdesc">Draft replies, summarize threads, and route project updates with strict user-controlled send permissions.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="ai gemini"><div class="glow" style="background:#3b82f6"></div><div><div class="cid"><div class="cico" data-app="Gemini" data-dark></div><span>Gemini API</span></div><p class="cdesc">Direct multimodal reasoning across codebases, UI mockups, and project files powered by Google Gemini API.</p></div><div class="cfoot"><a href="#gemini-api" class="btn-gs" style="text-decoration:none">Open Tab</a><button class="btn-cn" onclick="document.getElementById('geminiApiKey').focus()">Connect</button></div></div>
-    <div class="card" data-cat="ai"><div class="glow" style="background:#20808d"></div><div><div class="cid"><div class="cico" data-app="Perplexity" data-dark></div><span>Perplexity</span></div><p class="cdesc">Bring cited live web research and technical verification directly into your active project context.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="dev prod"><div class="glow" style="background:#2684ff"></div><div><div class="cid"><div class="cico" data-app="Jira" data-dark></div><span>Jira</span></div><p class="cdesc">Turn AI planning sessions into structured sprint tickets, epics, and traceable project task logs.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-    <div class="card" data-cat="prod storage"><div class="glow" style="background:#94a3b8"></div><div><div class="cid"><div class="cico" data-app="Notion" data-dark></div><span>Notion</span></div><p class="cdesc">Sync specs, wikis, and product roadmaps so authorized AI assistants share up-to-date project knowledge.</p></div><div class="cfoot"><button class="btn-gs">Get started</button><button class="btn-cn">Connect</button></div></div>
-  </div>
-</section>
-
-  .login{color:#cbd5e1;text-decoration:none;font-size:12px}
-  .btn-top{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-size:11.5px;padding:6px 14px;border-radius:7px;text-decoration:none}
-
-  /* HERO */
-  .hero{max-width:1120px;margin:0 auto;padding:22px 20px 0;text-align:center}
-  .hero h1{font-size:clamp(26px,3.6vw,40px);font-weight:700;letter-spacing:-.025em;margin-bottom:8px;background:linear-gradient(180deg,#ffffff 35%,#94a3b8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .hero p{color:#7c859e;font-size:12.5px;max-width:460px;margin:0 auto 12px;line-height:1.45}
-
-  /* TRUE SEE-THROUGH TRANSLUCENT WHITE GLASS (NO BLUR SMUDGING + NO COMPOSITING BLOCK) */
-  .stage{position:relative;max-width:1080px;margin:0 auto -12px;padding:6px 0 8px}
-  .stage::before{
-    content:"";
-    position:absolute;
-    top:46%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    width:90%;
-    height:210px;
-    background:radial-gradient(ellipse,rgba(255,255,255,.38) 0%,rgba(224,242,254,.24) 38%,rgba(99,102,241,.14) 64%,transparent 80%);
-    filter:blur(16px);
-    pointer-events:none;
-  }
-
-  .floor-plane{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    position:relative;
-    z-index:2;
-  }
-
-  .r{display:flex;align-items:center;justify-content:center;position:relative;width:100%}
-  .r1{gap:16px;transform:scale(.68);z-index:1;margin-bottom:-28px}
-  .r2{gap:21px;transform:scale(.76);z-index:2;margin-bottom:-26px}
-  .r3{gap:26px;transform:scale(.84);z-index:3;margin-bottom:-24px}
-  .r4{gap:31px;transform:scale(.92);z-index:4;margin-bottom:-22px}
-  .r5{gap:36px;transform:scale(1.0);z-index:5}
-  .aisle{width:34px}
-
-  .tile{
-    width:68px;height:68px;
-    background:linear-gradient(160deg,rgba(255,255,255,.68) 0%,rgba(235,242,252,.52) 100%) !important;
-    border:1.5px solid rgba(255,255,255,.95) !important;
-    border-radius:16px;
-    display:grid;place-items:center;
-    box-shadow:
-      0 0 22px rgba(255,255,255,.45),
-      0 14px 26px rgba(0,0,0,.78),
-      inset 0 2px 3px #ffffff,
-      inset 0 -3px 6px rgba(255,255,255,.35);
-    transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
-    cursor:pointer;
-  }
-
-  .tile:hover{
-    transform:translateY(-10px) scale(1.09);
-    background:linear-gradient(160deg,rgba(255,255,255,.92) 0%,rgba(241,245,249,.85) 100%) !important;
-    box-shadow:
-      0 0 32px rgba(255,255,255,.95),
-      0 0 58px rgba(186,230,253,.55),
-      0 20px 32px rgba(0,0,0,.85),
-      inset 0 2px 3px #ffffff;
-  }
-
-  /* WIDE GLOSSY FLOOR REFLECTION */
-  .refl{
-    display:flex;
-    justify-content:center;
-    gap:36px;
-    margin-top:4px;
-    transform:scaleY(-1);
-    opacity:.26;
-    pointer-events:none;
-    -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 72%);
-    mask-image:linear-gradient(to top,#000 0%,transparent 72%);
-  }
-  .refl .tile{box-shadow:none}
-
-  /* DIRECTORY & GLASS CARDS */
-  .sec{max-width:1080px;margin:12px auto 42px;padding:0 24px}
-  .sec h2{font-size:19px;font-weight:600;margin-bottom:14px}
-  .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:18px}
-  .bar input{flex:1 1 300px;max-width:460px;background:#0a0c14;border:1px solid rgba(255,255,255,.09);border-radius:8px;padding:9px 14px;color:#fff;font-size:12px;outline:none}
-  .pills{display:flex;flex-wrap:wrap;gap:7px}
-  .pill{background:#0a0c14;border:1px solid rgba(255,255,255,.08);color:#8b92a8;font-size:11px;padding:7px 13px;border-radius:7px;cursor:pointer}
-  .pill.active,.pill:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .card{position:relative;background:#0a0c15;border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .2s,border-color .2s}
-  .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.24)}
-  .glow{position:absolute;bottom:-25px;left:5%;right:5%;height:65px;filter:blur(26px);opacity:.42;pointer-events:none}
-  .cid{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px;margin-bottom:8px}
-  .cico{width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.07);display:grid;place-items:center}
-  .cdesc{font-size:11px;line-height:1.48;color:#8b92a8;margin-bottom:16px}
-  .cfoot{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
-  .btn-gs{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#e2e8f0;font-size:10.5px;padding:5px 11px;border-radius:6px;cursor:pointer}
-  .btn-cn{background:none;border:none;color:#cbd5e1;font-size:11px;cursor:pointer}
-
-  /* GEMINI API STUDIO */
-  .gem-studio{background:linear-gradient(160deg,rgba(14,22,42,.92),rgba(8,11,22,.97));border:1px solid rgba(56,189,248,.32);border-radius:15px;padding:20px;box-shadow:0 0 38px rgba(56,189,248,.12)}
-  .gem-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-  .gem-brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
-  .gem-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
-  .gem-row input,.gem-row select{background:#05070e;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px 12px;color:#fff;font-size:12px;outline:none}
-  .gem-row input{flex:1 1 260px}
-  .gem-ask{display:flex;gap:10px;margin-bottom:10px}
-  .gem-ask textarea{flex:1;background:#05070e;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:10px 12px;color:#fff;font-size:12.5px;font-family:inherit;resize:vertical;min-height:60px;outline:none}
-  .btn-gem{background:linear-gradient(135deg,#38bdf8,#6366f1);border:none;color:#fff;font-weight:600;font-size:12px;padding:0 18px;border-radius:9px;cursor:pointer}
-  .gem-res{background:#04060c;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:12px;font-size:12px;line-height:1.55;color:#cbd5e1;min-height:66px;white-space:pre-wrap}
-  .fcard{background:#0a0c15;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:15px}
-  .fnum{font-size:11px;font-weight:700;color:#38bdf8;margin-bottom:4px}
-  .fcard h3{font-size:13px;margin-bottom:4px}
-  .fcard p{font-size:11px;color:#8b92a8;line-height:1.45}
-  @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.r1,.r2{display:none}.r3,.r4,.r5,.refl{gap:16px}}
-  @media(max-width:560px){.links{display:none}.grid{grid-template-columns:1fr}.r3,.r4,.r5,.refl{flex-wrap:wrap}.aisle{display:none}}
-</style>
-</head>
-<body>
-<nav class="nav">
+ <nav class="nav">
   <a href="#" class="logo"><span class="logo-dot">N</span>AI Nexus</a>
   <ul class="links">
     <li><a href="#home">Home</a></li>
@@ -456,144 +236,43 @@
 
 <script src="photo.js"></script>
 <script>
-const searchInput = document.getElementById("searchInput");
-const filterPills = document.getElementById("filterPills");
-const cards = document.querySelectorAll("#cardsGrid .card");
-let activeCat = "all";
-
-function filterCards() {
-  const q = searchInput.value.toLowerCase();
-  cards.forEach((card) => {
-    const matchCat = activeCat === "all" || card.dataset.cat.includes(activeCat);
-    const matchText = card.innerText.toLowerCase().includes(q);
-    card.style.display = matchCat && matchText ? "flex" : "none";
-  });
-}
-
-searchInput.addEventListener("input", filterCards);
-filterPills.addEventListener("click", (e) => {
-  if (!e.target.classList.contains("pill")) return;
-  document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
-  e.target.classList.add("active");
-  activeCat = e.target.dataset.cat;
-  filterCards();
-});
-
-const keyInput = document.getElementById("geminiApiKey");
-const statusEl = document.getElementById("gemStatus");
-const outputEl = document.getElementById("geminiOutput");
-const runBtn = document.getElementById("runGeminiBtn");
-
-if (localStorage.getItem("ai_nexus_gemini_key")) {
-  keyInput.value = localStorage.getItem("ai_nexus_gemini_key");
-  statusEl.textContent = "API Key loaded";
-}
-
-document.getElementById("saveKeyBtn").addEventListener("click", () => {
-  const k = keyInput.value.trim();
-  if (!k) return (statusEl.textContent = "Enter an API key first");
-  localStorage.setItem("ai_nexus_gemini_key", k);
-  statusEl.textContent = "Key saved locally";
-});
-
-runBtn.addEventListener("click", async () => {
-  const apiKey = keyInput.value.trim();
-  const prompt = document.getElementById("geminiPrompt").value.trim();
-  const model = document.getElementById("geminiModel").value;
-  if (!apiKey) { outputEl.textContent = "Please paste your Gemini API key above first."; return; }
-  if (!prompt) return;
-  runBtn.disabled = true;
-  statusEl.textContent = "Running " + model + "...";
-  outputEl.textContent = "Generating response...";
-  try {
-    const res = await fetch(`https://googleapis.com{model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error?.message || "Request failed");
-    outputEl.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "No output.";
-    statusEl.textContent = "Done (" + model + ")";
-  } catch (err) {
-    statusEl.textContent = "Error";
-    outputEl.textContent = "Error: " + err.message;
-  } finally {
-    runBtn.disabled = false;
-  }
-});
-</script>
-</body>
- <section class="sec" id="gemini-api">
-  <div class="gem-studio">
-    <div class="gem-top">
-      <div class="gem-brand"><div class="cico" data-app="Gemini" data-dark></div><span>Gemini API Studio</span></div>
-      <span id="gemStatus" style="font-size:11.5px;color:#7dd3fc">Direct API Ready</span>
-    </div>
-    <div class="gem-row">
-      <input type="password" id="geminiApiKey" placeholder="Paste your Gemini API Key (AIzaSy...)" />
-      <select id="geminiModel">
-        <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Multimodal)</option>
-        <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Reasoning &amp; Code)</option>
-      </select>
-      <button class="btn-gs" id="saveKeyBtn" type="button">Save Key</button>
-    </div>
-    <div class="gem-ask">
-      <textarea id="geminiPrompt" placeholder="Ask Gemini directly (e.g., 'Design a 5-step project workflow for AI Nexus')..."></textarea>
-      <button class="btn-gem" id="runGeminiBtn" type="button">Run Gemini ✦</button>
-    </div>
-    <div class="gem-res" id="geminiOutput">Gemini response will appear here...</div>
-  </div>
-</section>
-
-<section class="sec" id="features">
-  <h2>Core AI Nexus Features</h2>
-  <div class="grid">
-    <div class="fcard"><div class="fnum">01</div><h3>Multiple Independent AI Workspaces</h3><p>Run ChatGPT, Claude, Gemini, and Perplexity in dedicated spaces without cross-contamination.</p></div>
-    <div class="fcard"><div class="fnum">02</div><h3>Separate Project Workspaces</h3><p>Isolate files, conversations, prompts, and tasks cleanly inside every individual project.</p></div>
-    <div class="fcard"><div class="fnum">03</div><h3>Intelligent Prompt Routing</h3><p>Send research, coding, or planning prompts to the right AI model from a shared prompt library.</p></div>
-    <div class="fcard"><div class="fnum">04</div><h3>Centralized Project Files</h3><p>Manage all documents, specs, and codebases in one structured, searchable file manager.</p></div>
-    <div class="fcard"><div class="fnum">05</div><h3>Controlled AI Access Permissions</h3><p>Decide explicitly which AI assistant can read or reference specific project resources.</p></div>
-    <div class="fcard"><div class="fnum">06</div><h3>AI Collaboration</h3><p>Selectively bridge context between authorized AI assistants when coordinating complex tasks.</p></div>
-    <div class="fcard"><div class="fnum">07</div><h3>Approval-Based Editing</h3><p>Review every AI-proposed file or code modification in Pending Approvals before applying changes.</p></div>
-    <div class="fcard"><div class="fnum">08</div><h3>Expandable Integrations</h3><p>Plug in new AI models, developer tools, and storage apps seamlessly as your workflow grows.</p></div>
-  </div>
-</section>
-
-<script src="photo.js"></script>
-<script>
 // Smooth Magnetic Wave Effect across Floating App Tiles
-const stage = document.getElementById("ecosystem");
-const floatTiles = document.querySelectorAll(".floor-plane .tile");
+const ecoStage = document.getElementById("ecosystem");
+const floatTiles = Array.from(document.querySelectorAll(".floor-plane .tile"));
 
-stage.addEventListener("mousemove", (e) => {
-  floatTiles.forEach((tile) => {
-    const rect = tile.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
-    const radius = 210;
+if (ecoStage && floatTiles.length) {
+  ecoStage.addEventListener("mousemove", (e) => {
+    floatTiles.forEach((tile) => {
+      const rect = tile.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+      const radius = 220;
 
-    if (dist < radius) {
-      const wave = Math.pow(1 - dist / radius, 1.6);
-      tile.style.setProperty("--lift", `${(-15 * wave).toFixed(2)}px`);
-      tile.style.setProperty("--scale", (1 + 0.13 * wave).toFixed(3));
-      tile.style.setProperty("--glow", wave.toFixed(2));
-    } else {
-      tile.style.setProperty("--lift", "0px");
-      tile.style.setProperty("--scale", "1");
-      tile.style.setProperty("--glow", "0");
-    }
+      if (dist < radius) {
+        const wave = Math.pow(1 - dist / radius, 1.5);
+        const lift = (-18 * wave).toFixed(1);
+        const scale = (1 + 0.14 * wave).toFixed(3);
+        const bright = (1 + 0.35 * wave).toFixed(2);
+        tile.style.transform = `translateY(${lift}px) scale(${scale})`;
+        tile.style.filter = `brightness(${bright})`;
+        tile.style.boxShadow = `0 0 ${Math.round(24 + 26 * wave)}px rgba(255,255,255,${(0.45 + 0.5 * wave).toFixed(2)}), 0 18px 30px rgba(0,0,0,.82), inset 0 2px 3px #fff`;
+      } else {
+        tile.style.transform = "";
+        tile.style.filter = "";
+        tile.style.boxShadow = "";
+      }
+    });
   });
-});
 
-stage.addEventListener("mouseleave", () => {
-  floatTiles.forEach((tile) => {
-    tile.style.setProperty("--lift", "0px");
-    tile.style.setProperty("--scale", "1");
-    tile.style.setProperty("--glow", "0");
+  ecoStage.addEventListener("mouseleave", () => {
+    floatTiles.forEach((tile) => {
+      tile.style.transform = "";
+      tile.style.filter = "";
+      tile.style.boxShadow = "";
+    });
   });
-});
+}
 
 // Search & Category Filters
 const searchInput = document.getElementById("searchInput");
@@ -667,4 +346,4 @@ runBtn.addEventListener("click", async () => {
 </body>
 </html>
 
-</html>
+<body>
