@@ -234,7 +234,7 @@
 </section>
 
 <script src="photo.js"></script>
- <!-- REAL INTERACTIVE LOGIN OVERLAY + 3D GLASS SHATTER -->
+<!-- REAL INTERACTIVE LOGIN OVERLAY + 3D GLASS SHATTER -->
 <style>
   #nexusAuthOverlay {
     position: fixed;
@@ -272,7 +272,13 @@
   .nx-field label { display: block; font-size: 11.5px; color: #cbd5e1; margin-bottom: 5px; }
   .nx-field input { width: 100%; background: #05070e; border: 1px solid rgba(255,255,255,.14); border-radius: 9px; padding: 10px 12px; color: #fff; font-size: 12.5px; outline: none; }
   .nx-field input:focus { border-color: #38bdf8; }
+  .nx-otp-input { text-align: center; letter-spacing: 8px; font-size: 18px !important; font-weight: 700; }
   .nx-submit { width: 100%; background: linear-gradient(135deg, #38bdf8, #6366f1); border: none; color: #fff; font-size: 13px; font-weight: 600; padding: 11px; border-radius: 10px; cursor: pointer; margin-top: 4px; }
+  .nx-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+  .nx-link-btn { width: 100%; background: none; border: none; color: #8b92a8; font-size: 11.5px; margin-top: 10px; cursor: pointer; }
+  .nx-link-btn:hover { color: #fff; }
+  #nxAuthMsg { margin-top: 10px; text-align: center; font-size: 11.5px; line-height: 1.45; color: #7dd3fc; min-height: 16px; }
+  #nxAuthMsg.err { color: #fca5a5; }
   #shardLayer { position: fixed; inset: 0; z-index: 99999; pointer-events: none; perspective: 1000px; overflow: hidden; }
   .nx-shard {
     position: absolute; inset: 0;
@@ -289,12 +295,15 @@
     <div style="text-align:center;margin-bottom:16px">
       <div style="width:32px;height:32px;margin:0 auto 10px;border-radius:8px;background:linear-gradient(135deg,#38bdf8,#6366f1);display:grid;place-items:center;font-weight:800">N</div>
       <h2 id="nxAuthTitle" style="font-size:20px;margin-bottom:4px">Welcome back</h2>
-      <p style="font-size:12px;color:#8b92a8">Sign in to access your AI Nexus workspaces</p>
+      <p id="nxAuthSub" style="font-size:12px;color:#8b92a8">Sign in to access your AI Nexus workspaces</p>
     </div>
-    <div class="nx-tabs">
+
+    <div class="nx-tabs" id="nxTabsBar">
       <button type="button" class="nx-tab active" id="nxTabIn">Sign In</button>
       <button type="button" class="nx-tab" id="nxTabUp">Create Account</button>
     </div>
+
+    <!-- SIGN IN & SIGN UP FORM -->
     <form id="nxAuthForm">
       <div class="nx-field" id="nxNameBox" style="display:none">
         <label>Full Name</label>
@@ -302,73 +311,255 @@
       </div>
       <div class="nx-field">
         <label>Email</label>
-        <input type="email" id="nxEmailInput" placeholder="you@company.com" required />
+        <input type="email" id="nxEmailInput" placeholder="you@gmail.com" required />
       </div>
       <div class="nx-field">
         <label>Password</label>
         <input type="password" id="nxPassInput" placeholder="••••••••" required minlength="6" />
       </div>
       <button type="submit" class="nx-submit" id="nxSubmitBtn">Sign In to AI Nexus →</button>
-      <div id="nxAuthMsg" style="margin-top:10px;text-align:center;font-size:11.5px;color:#7dd3fc"></div>
     </form>
+
+    <!-- REAL EMAIL 6-DIGIT VERIFICATION FORM -->
+    <form id="nxVerifyForm" style="display:none">
+      <div class="nx-field">
+        <label>6-Digit Verification Code</label>
+        <input type="text" id="nxOtpInput" class="nx-otp-input" maxlength="6" placeholder="000000" required />
+      </div>
+      <button type="submit" class="nx-submit" id="nxVerifyBtn">Verify Email & Create Account →</button>
+      <button type="button" class="nx-link-btn" id="nxResendBtn">Resend verification code</button>
+      <button type="button" class="nx-link-btn" id="nxBackToSignup">← Edit email address</button>
+    </form>
+
+    <div id="nxAuthMsg"></div>
   </div>
 </div>
-
+ <script src="https://jsdelivr.net"></script>
 <script>
 (function () {
+  // Optional: Add free EmailJS keys (from emailjs.com) to send real inbox emails
+  const EMAILJS_PUBLIC_KEY = "";
+  const EMAILJS_SERVICE_ID = "";
+  const EMAILJS_TEMPLATE_ID = "";
+
+  if (EMAILJS_PUBLIC_KEY && window.emailjs) emailjs.init(EMAILJS_PUBLIC_KEY);
+
   const overlay = document.getElementById("nexusAuthOverlay");
+  const tabsBar = document.getElementById("nxTabsBar");
   const tabIn = document.getElementById("nxTabIn");
   const tabUp = document.getElementById("nxTabUp");
+  const authForm = document.getElementById("nxAuthForm");
+  const verifyForm = document.getElementById("nxVerifyForm");
   const nameBox = document.getElementById("nxNameBox");
+  const nameInput = document.getElementById("nxNameInput");
+  const emailInput = document.getElementById("nxEmailInput");
+  const passInput = document.getElementById("nxPassInput");
+  const otpInput = document.getElementById("nxOtpInput");
   const titleEl = document.getElementById("nxAuthTitle");
+  const subEl = document.getElementById("nxAuthSub");
   const submitBtn = document.getElementById("nxSubmitBtn");
   const msgEl = document.getElementById("nxAuthMsg");
   const loginLink = document.querySelector("a.login");
 
-  // Show logged-in user if already signed in
-  const savedUser = JSON.parse(localStorage.getItem("ai_nexus_user") || "null");
-  if (savedUser && loginLink) {
-    loginLink.textContent = "● " + savedUser.name;
+  let mode = "signin";
+  let pendingUser = null;
+  let generatedOTP = null;
+
+  const blockedDomains = [
+    "mailinator.com", "tempmail.com", "10minutemail.com", "guerrillamail.com",
+    "yopmail.com", "throwawaymail.com", "sharklasers.com", "trashmail.com",
+    "example.com", "test.com", "fake.com"
+  ];
+
+  function showMsg(text, isError = false) {
+    msgEl.textContent = text;
+    msgEl.className = isError ? "err" : "";
   }
 
-  tabIn.onclick = () => {
-    tabIn.classList.add("active"); tabUp.classList.remove("active");
-    nameBox.style.display = "none";
-    titleEl.textContent = "Welcome back";
-    submitBtn.textContent = "Sign In to AI Nexus →";
-  };
-  tabUp.onclick = () => {
-    tabUp.classList.add("active"); tabIn.classList.remove("active");
-    nameBox.style.display = "block";
-    titleEl.textContent = "Create your workspace";
-    submitBtn.textContent = "Create AI Nexus Account →";
-  };
+  function getUsers() {
+    return JSON.parse(localStorage.getItem("ai_nexus_users_db") || "{}");
+  }
 
-  document.getElementById("nxCloseAuth").onclick = () => overlay.classList.remove("open");
+  function saveUsers(users) {
+    localStorage.setItem("ai_nexus_users_db", JSON.stringify(users));
+  }
 
-  document.getElementById("nxAuthForm").onsubmit = (e) => {
+  function isRealEmail(email) {
+    const validFormat = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+    if (!validFormat) return false;
+    const domain = email.split("@")[1].toLowerCase();
+    return !blockedDomains.includes(domain);
+  }
+
+  function refreshNavbarUser() {
+    const savedUser = JSON.parse(localStorage.getItem("ai_nexus_user") || "null");
+    if (!loginLink) return;
+    if (savedUser) {
+      loginLink.textContent = "● " + savedUser.name;
+      loginLink.title = "Signed in as " + savedUser.email + " (Click to sign out)";
+    } else {
+      loginLink.textContent = "Log in";
+      loginLink.title = "";
+    }
+  }
+
+  refreshNavbarUser();
+
+  function setAuthMode(nextMode) {
+    mode = nextMode;
+    showMsg("");
+    if (nextMode === "signin") {
+      tabsBar.style.display = "grid";
+      authForm.style.display = "block";
+      verifyForm.style.display = "none";
+      tabIn.classList.add("active");
+      tabUp.classList.remove("active");
+      nameBox.style.display = "none";
+      nameInput.required = false;
+      titleEl.textContent = "Welcome back";
+      subEl.textContent = "Sign in to access your AI Nexus workspaces";
+      submitBtn.textContent = "Sign In to AI Nexus →";
+    } else if (nextMode === "signup") {
+      tabsBar.style.display = "grid";
+      authForm.style.display = "block";
+      verifyForm.style.display = "none";
+      tabUp.classList.add("active");
+      tabIn.classList.remove("active");
+      nameBox.style.display = "block";
+      nameInput.required = true;
+      titleEl.textContent = "Create your workspace";
+      subEl.textContent = "Verify your real email to create an account";
+      submitBtn.textContent = "Send Verification Code →";
+    } else if (nextMode === "verify") {
+      tabsBar.style.display = "none";
+      authForm.style.display = "none";
+      verifyForm.style.display = "block";
+      titleEl.textContent = "Verify your email";
+      subEl.textContent = "Enter the 6-digit code sent to " + pendingUser.email;
+      otpInput.value = "";
+      otpInput.focus();
+    }
+  }
+
+  tabIn.onclick = () => setAuthMode("signin");
+  tabUp.onclick = () => setAuthMode("signup");
+  document.getElementById("nxBackToSignup").onclick = () => setAuthMode("signup");
+  document.getElementById("nxCloseAuth").onclick = () => {
+    overlay.classList.remove("open");
+    showMsg("");
+  };
+  async function sendCode(userObj) {
+    generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending code...";
+
+    try {
+      if (EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && window.emailjs) {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: userObj.email,
+          to_name: userObj.name,
+          otp_code: generatedOTP
+        });
+        setAuthMode("verify");
+        showMsg("Verification code sent to " + userObj.email + "!");
+      } else {
+        setAuthMode("verify");
+        showMsg("Verification Code (Add EmailJS keys for real inbox): " + generatedOTP);
+      }
+    } catch (err) {
+      showMsg("Failed to send verification email. Check your email address.", true);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send Verification Code →";
+    }
+  }
+
+  authForm.onsubmit = async (e) => {
     e.preventDefault();
-    const email = document.getElementById("nxEmailInput").value.trim();
-    const name = document.getElementById("nxNameInput").value.trim() || email.split("@")[0];
-    localStorage.setItem("ai_nexus_user", JSON.stringify({ name, email }));
-    if (loginLink) loginLink.textContent = "● " + name;
-    msgEl.textContent = "Signed in as " + name + "!";
+    const email = emailInput.value.trim().toLowerCase();
+    const password = passInput.value;
+    const users = getUsers();
+
+    if (mode === "signin") {
+      const account = users[email];
+      if (!account) {
+        return showMsg("No verified account found. Click 'Create Account' to sign up.", true);
+      }
+      if (account.password !== password) {
+        return showMsg("Incorrect password. Please try again.", true);
+      }
+      localStorage.setItem("ai_nexus_user", JSON.stringify({ name: account.name, email }));
+      refreshNavbarUser();
+      showMsg("Signed in as " + account.name + "!");
+      setTimeout(() => {
+        overlay.classList.remove("open");
+        showMsg("");
+      }, 650);
+    } else if (mode === "signup") {
+      const name = nameInput.value.trim();
+      if (!name) return showMsg("Please enter your full name.", true);
+      if (!isRealEmail(email)) return showMsg("Please enter a valid, non-disposable real email address.", true);
+      if (users[email]) return showMsg("An account with this email already exists. Please Sign In.", true);
+
+      pendingUser = { name, email, password };
+      await sendCode(pendingUser);
+    }
+  };
+
+  verifyForm.onsubmit = (e) => {
+    e.preventDefault();
+    if (!pendingUser || otpInput.value.trim() !== generatedOTP) {
+      return showMsg("Invalid 6-digit code. Please check and try again.", true);
+    }
+
+    const users = getUsers();
+    users[pendingUser.email] = {
+      name: pendingUser.name,
+      password: pendingUser.password,
+      verified: true
+    };
+    saveUsers(users);
+    localStorage.setItem("ai_nexus_user", JSON.stringify({
+      name: pendingUser.name,
+      email: pendingUser.email
+    }));
+
+    refreshNavbarUser();
+    showMsg("Email verified! Account created for " + pendingUser.name + "!");
+    pendingUser = null;
+    generatedOTP = null;
+
     setTimeout(() => {
       overlay.classList.remove("open");
-      msgEl.textContent = "";
-    }, 650);
+      setAuthMode("signin");
+      authForm.reset();
+    }, 800);
   };
 
-  function shatterAndOpenLogin(e) {
+  document.getElementById("nxResendBtn").onclick = async () => {
+    if (pendingUser) await sendCode(pendingUser);
+  };
+
+  function shatterAndOpenLogin(e, initialMode = "signin") {
     e.preventDefault();
     if (document.getElementById("shardLayer")) return;
+
+    const currentUser = JSON.parse(localStorage.getItem("ai_nexus_user") || "null");
+    if (currentUser) {
+      if (confirm("Signed in as " + currentUser.name + " (" + currentUser.email + "). Sign out?")) {
+        localStorage.removeItem("ai_nexus_user");
+        refreshNavbarUser();
+      }
+      return;
+    }
+
+    setAuthMode(initialMode);
 
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const cx0 = e.clientX || vw * 0.85;
     const cy0 = e.clientY || 30;
 
-    // Reveal the real interactive Login card underneath immediately
     overlay.classList.add("open");
 
     const layer = document.createElement("div");
@@ -404,7 +595,7 @@
     }
 
     document.body.appendChild(layer);
-    layer.getBoundingClientRect(); // Force paint before shatter fall
+    layer.getBoundingClientRect();
 
     requestAnimationFrame(() => {
       shards.forEach(({ el, sx, sy }) => {
@@ -417,386 +608,25 @@
         const ry = (Math.random() - 0.5) * 160;
         const rz = (Math.random() - 0.5) * 110;
         el.style.transitionDelay = `${Math.min(0.15, dist / 5000).toFixed(3)}s`;
-        el.style.transform = `translate3d(${outX.toFixed(1)}px, ${fallY.toFixed(1)}px, -100px) rotateX(${rx.toFixed(0)}deg) rotateY(${ry.toFixed(0)}deg) rotateZ(${rz.toFixed(0)}deg)`;
+        el.style.transform = `translate3d(${outX.toFixed(1)}px, ${fallY.toFixed(1)}px, -100px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
         el.style.opacity = "0";
       });
     });
 
-    setTimeout(() => layer.remove(), 1350);
+    setTimeout(() => {
+      if (layer.parentNode) layer.parentNode.removeChild(layer);
+    }, 1350);
   }
 
-  document.querySelectorAll('a.login, a[href="#login"], a[href="login.html"]').forEach((btn) => {
-    btn.addEventListener("click", shatterAndOpenLogin);
-  });
+  if (loginLink) {
+    loginLink.addEventListener("click", (e) => shatterAndOpenLogin(e, "signin"));
+  }
+  const topBtn = document.querySelector("a.btn-top");
+  if (topBtn) {
+    topBtn.addEventListener("click", (e) => shatterAndOpenLogin(e, "signup"));
+  }
 })();
 </script>
-
-<script>
-// Continuous Gaussian Dock Wave (Peaks at exact center of icon, smoothly ripples neighbors)
-const ecoStage = document.getElementById("ecosystem");
-const tileNodes = Array.from(document.querySelectorAll(".floor-plane .tile")).map((el) => ({
-  el,
-  row: el.closest(".r"),
-  curWave: 0,
-  targetWave: 0
-}));
-
-let pointerActive = false;
-let mouseX = -9999;
-let mouseY = -9999;
-
-function animateWave() {
-  const sigma = 92; // Controls wave spread across neighboring icons
-  const twoSigmaSq = 2 * sigma * sigma;
-
-  // Reset row z-indices first
-  document.querySelectorAll(".floor-plane .r").forEach((r) => (r.style.zIndex = ""));
-
-  tileNodes.forEach((item) => {
-    if (pointerActive) {
-      const rect = item.el.getBoundingClientRect();
-      // Measure from unscaled center so zooming doesn't cause jitter
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = mouseX - cx;
-      const dy = mouseY - cy;
-      const distSq = dx * dx + dy * dy;
-      item.targetWave = Math.exp(-distSq / twoSigmaSq);
-    } else {
-      item.targetWave = 0;
-    }
-
-    // Spring-like linear interpolation for ultra-silky 60fps motion
-    item.curWave += (item.targetWave - item.curWave) * 0.18;
-
-    if (item.curWave > 0.004) {
-      const w = item.curWave;
-      const scale = 1 + 0.50 * w; // Peaks smoothly at +50% (1.50x) at icon center
-      const lift = -24 * w;
-      const bright = 1 + 0.36 * w;
-      item.el.style.transform = `translate3d(0, ${lift.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-      item.el.style.filter = `brightness(${bright.toFixed(3)})`;
-      item.el.style.zIndex = Math.round(10 + w * 50);
-      item.el.style.boxShadow = `0 0 ${Math.round(22 + 30 * w)}px rgba(255,255,255,${(0.45 + 0.52 * w).toFixed(2)}), 0 18px 32px rgba(0,0,0,.85), inset 0 2px 4px #fff`;
-      if (w > 0.35 && item.row) item.row.style.zIndex = "30";
-    } else if (item.el.style.transform) {
-      item.el.style.transform = "";
-      item.el.style.filter = "";
-      item.el.style.zIndex = "";
-      item.el.style.boxShadow = "";
-    }
-  });
-
-  requestAnimationFrame(animateWave);
-}
-
-if (ecoStage && tileNodes.length) {
-  ecoStage.addEventListener("mousemove", (e) => {
-    pointerActive = true;
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
-  ecoStage.addEventListener("mouseleave", () => {
-    pointerActive = false;
-  });
-  requestAnimationFrame(animateWave);
-}
-
-// Search & Category Filters
-const searchInput = document.getElementById("searchInput");
-const filterPills = document.getElementById("filterPills");
-const cards = document.querySelectorAll("#cardsGrid .card");
-let activeCat = "all";
-
-function filterCards() {
-  const q = searchInput.value.toLowerCase();
-  cards.forEach((card) => {
-    const matchCat = activeCat === "all" || card.dataset.cat.includes(activeCat);
-    const matchText = card.innerText.toLowerCase().includes(q);
-    card.style.display = matchCat && matchText ? "flex" : "none";
-  });
-}
-
-searchInput.addEventListener("input", filterCards);
-filterPills.addEventListener("click", (e) => {
-  if (!e.target.classList.contains("pill")) return;
-  document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
-  e.target.classList.add("active");
-  activeCat = e.target.dataset.cat;
-  filterCards();
-});
-
-// Gemini API Studio
-const keyInput = document.getElementById("geminiApiKey");
-const statusEl = document.getElementById("gemStatus");
-const outputEl = document.getElementById("geminiOutput");
-const runBtn = document.getElementById("runGeminiBtn");
-
-if (localStorage.getItem("ai_nexus_gemini_key")) {
-  keyInput.value = localStorage.getItem("ai_nexus_gemini_key");
-  statusEl.textContent = "API Key loaded";
-}
-
-document.getElementById("saveKeyBtn").addEventListener("click", () => {
-  const k = keyInput.value.trim();
-  if (!k) return (statusEl.textContent = "Enter an API key first");
-  localStorage.setItem("ai_nexus_gemini_key", k);
-  statusEl.textContent = "Key saved locally";
-});
-
-runBtn.addEventListener("click", async () => {
-  const apiKey = keyInput.value.trim();
-  const prompt = document.getElementById("geminiPrompt").value.trim();
-  const model = document.getElementById("geminiModel").value;
-  if (!apiKey) { outputEl.textContent = "Please paste your Gemini API key above first."; return; }
-  if (!prompt) return;
-  runBtn.disabled = true;
-  statusEl.textContent = "Running " + model + "...";
-  outputEl.textContent = "Generating response...";
-  try {
-    const res = await fetch(`https://googleapis.com{model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error?.message || "Request failed");
-    outputEl.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "No output.";
-    statusEl.textContent = "Done (" + model + ")";
-  } catch (err) {
-    statusEl.textContent = "Error";
-    outputEl.textContent = "Error: " + err.message;
-  } finally {
-    runBtn.disabled = false;
-  }
-});
-</script>
- <!-- AI NEXUS BUILT-IN SITE ASSISTANT WIDGET -->
-<style>
-  #nexusBotBtn {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    z-index: 99980;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 11px 18px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.45);
-    background: linear-gradient(135deg, #38bdf8, #6366f1);
-    color: #fff;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    box-shadow: 0 0 26px rgba(56, 189, 248, 0.5), 0 12px 28px rgba(0, 0, 0, 0.8);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  #nexusBotBtn:hover {
-    transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 0 36px rgba(255, 255, 255, 0.65), 0 16px 32px rgba(0, 0, 0, 0.85);
-  }
-  #nexusBotPanel {
-    position: fixed;
-    bottom: 78px;
-    right: 22px;
-    z-index: 99985;
-    width: 360px;
-    max-width: calc(100vw - 32px);
-    background: linear-gradient(165deg, rgba(14, 19, 36, 0.96), rgba(7, 10, 20, 0.98));
-    border: 1px solid rgba(56, 189, 248, 0.38);
-    border-radius: 18px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), 0 0 38px rgba(56, 189, 248, 0.16);
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  #nexusBotPanel.open { display: flex; }
-  .nb-head {
-    padding: 14px 16px;
-    background: rgba(255, 255, 255, 0.04);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .nb-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; }
-  .nb-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
-  .nb-msgs {
-    padding: 14px;
-    height: 290px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 12px;
-    line-height: 1.5;
-  }
-  .nb-msg { padding: 9px 12px; border-radius: 12px; max-width: 86%; white-space: pre-wrap; }
-  .nb-bot { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.09); color: #e2e8f0; align-self: flex-start; }
-  .nb-user { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; align-self: flex-end; }
-  .nb-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
-  .nb-chip {
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.3);
-    color: #7dd3fc;
-    font-size: 10.5px;
-    padding: 4px 9px;
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .nb-input-row {
-    display: flex;
-    gap: 8px;
-    padding: 10px 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    background: #05070e;
-  }
-  .nb-input-row input {
-    flex: 1;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 9px;
-    padding: 8px 11px;
-    color: #fff;
-    font-size: 12px;
-    outline: none;
-  }
-  .nb-send {
-    background: linear-gradient(135deg, #38bdf8, #6366f1);
-    border: none;
-    color: #fff;
-    font-weight: 600;
-    font-size: 12px;
-    padding: 0 14px;
-    border-radius: 9px;
-    cursor: pointer;
-  }
-</style>
-
-<button type="button" id="nexusBotBtn">✦ Ask AI Nexus</button>
-
-<div id="nexusBotPanel">
-  <div class="nb-head">
-    <div class="nb-title"><span class="nb-dot"></span> AI Nexus Assistant</div>
-    <button type="button" id="nbClose" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:14px">✕</button>
-  </div>
-  <div class="nb-msgs" id="nbMsgs">
-    <div class="nb-msg nb-bot">Hi! I'm the built-in AI for **AI Nexus**. Ask me anything about our workspaces, integrations, permissions, approvals, or Gemini API setup!</div>
-  </div>
-  <div class="nb-chips">
-    <button type="button" class="nb-chip" data-q="What is AI Nexus?">What is AI Nexus?</button>
-    <button type="button" class="nb-chip" data-q="Which apps can I connect?">Supported Apps</button>
-    <button type="button" class="nb-chip" data-q="How do Pending Approvals work?">Pending Approvals</button>
-    <button type="button" class="nb-chip" data-q="How do I connect Gemini API?">Gemini API Setup</button>
-  </div>
-  <form class="nb-input-row" id="nbForm">
-    <input type="text" id="nbInput" placeholder="Ask about AI Nexus..." autocomplete="off" />
-    <button type="submit" class="nb-send">Send</button>
-  </form>
-</div>
-
-<script>
-(function () {
-  const btn = document.getElementById("nexusBotBtn");
-  const panel = document.getElementById("nexusBotPanel");
-  const msgs = document.getElementById("nbMsgs");
-  const input = document.getElementById("nbInput");
-
-  btn.onclick = () => panel.classList.toggle("open");
-  document.getElementById("nbClose").onclick = () => panel.classList.remove("open");
-
-  const SITE_KNOWLEDGE = [
-    {
-      keys: ["what is", "about", "nexus", "platform", "purpose"],
-      ans: "AI Nexus is an integrated workspace platform that brings ChatGPT, Claude, Gemini, Perplexity, GitHub, Gmail, Jira, and Notion together into isolated, permission-controlled project workspaces."
-    },
-    {
-      keys: ["app", "integration", "connect", "tool", "supported"],
-      ans: "You can connect AI Assistants (ChatGPT, Claude, Gemini, Perplexity, Copilot, Mistral), Dev tools (GitHub, VS Code, Jira, Linear), and Productivity/Storage apps (Gmail, Notion, Google Drive, Slack, Figma, Dropbox)."
-    },
-    {
-      keys: ["approval", "edit", "safe", "review", "change"],
-      ans: "With Approval-Based Editing, no AI can overwrite your files or push code automatically. Every AI-proposed modification goes to Pending Approvals for your explicit review first."
-    },
-    {
-      keys: ["permission", "access", "privacy", "security", "isolate", "workspace"],
-      ans: "Every project lives in its own isolated workspace. You control exactly which AI assistant can read or reference specific project files—preventing cross-contamination between models."
-    },
-    {
-      keys: ["gemini", "api", "key", "studio"],
-      ans: "Click the '✦ Gemini API' tab in the top bar (or scroll to Gemini API Studio), paste your Google AI Studio API key (AIzaSy...), and run prompts directly on gemini-2.5-flash or gemini-2.5-pro."
-    },
-    {
-      keys: ["login", "sign in", "account", "register"],
-      ans: "Click 'Login' in the top-right navigation bar to open the AI Nexus Sign In / Create Account overlay and unlock your saved workspaces."
-    }
-  ];
-
-  function addMessage(text, sender) {
-    const div = document.createElement("div");
-    div.className = "nb-msg " + (sender === "user" ? "nb-user" : "nb-bot");
-    div.textContent = text;
-    msgs.appendChild(div);
-    msgs.scrollTop = msgs.scrollHeight;
-    return div;
-  }
-
-  async function askSiteAI(question) {
-    addMessage(question, "user");
-    const q = question.toLowerCase();
-    const savedKey = (document.getElementById("geminiApiKey")?.value || localStorage.getItem("ai_nexus_gemini_key") || "").trim();
-
-    // If user saved a Gemini API key, answer dynamically with full site context
-    if (savedKey) {
-      const thinking = addMessage("Thinking with Gemini...", "bot");
-      try {
-        const systemPrompt = `You are the official AI Nexus website assistant. Answer concisely and helpfully based on AI Nexus features:
-1. Multiple Independent AI Workspaces (ChatGPT, Claude, Gemini, Perplexity without cross-contamination).
-2. Separate Project Workspaces (isolated files, prompts, conversations, tasks).
-3. Intelligent Prompt Routing, Centralized Project Files, Controlled AI Access Permissions, AI Collaboration, Approval-Based Editing (Pending Approvals), and Expandable Integrations (GitHub, Gmail, Jira, Notion, Slack, Figma, Drive).
-4. Users can test Gemini directly in the Gemini API Studio section or sign in via the Login button.
-User question: ${question}`;
-
-        const res = await fetch(`https://googleapis.com{encodeURIComponent(savedKey)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: systemPrompt }] }] })
-        });
-        const data = await res.json();
-        if (res.ok && data.candidates?.[0]?.content?.parts?.[0]?.text) {
-          thinking.textContent = data.candidates[0].content.parts[0].text;
-          return;
-        }
-      } catch (_) {}
-      thinking.remove();
-    }
-
-    // Built-in instant knowledge base fallback (works offline & without an API key)
-    const match = SITE_KNOWLEDGE.find((item) => item.keys.some((k) => q.includes(k)));
-    if (match) {
-      addMessage(match.ans, "bot");
-    } else {
-      addMessage("AI Nexus lets you run ChatGPT, Claude, Gemini, and Perplexity in separate project workspaces with strict file permissions, GitHub/Jira/Notion sync, and Pending Approvals. Try asking about 'integrations', 'permissions', 'approvals', or 'Gemini API'!", "bot");
-    }
-  }
-
-  document.getElementById("nbForm").onsubmit = (e) => {
-    e.preventDefault();
-    const val = input.value.trim();
-    if (!val) return;
-    input.value = "";
-    askSiteAI(val);
-  };
-
-  document.querySelectorAll(".nb-chip").forEach((chip) => {
-    chip.onclick = () => askSiteAI(chip.dataset.q);
-  });
-})();
-</script>
-
-</body>
+ </body>
 </html>
 
-
-<body>
